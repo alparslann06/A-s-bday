@@ -45,7 +45,6 @@
     .music-dock { position:fixed; z-index:10; top:16px; left:50%; transform:translateX(-50%); display:flex; align-items:center; justify-content:center; }
     .tape-player { position:relative; width:154px; height:96px; border:2px solid #684653; border-radius:13px; padding:9px 11px; background:linear-gradient(145deg,#fff0e9 0%,#e9b9c4 42%,#c9859e 100%); box-shadow:0 9px 22px rgba(76,37,55,.22),inset 0 2px 4px rgba(255,255,255,.85),inset 0 -5px 9px rgba(95,44,65,.18); }
     .tape-player::before { content:""; position:absolute; inset:5px; border:1px solid rgba(93,53,67,.35); border-radius:8px; pointer-events:none; }
-    .player-brand { position:relative; z-index:1; color:#704657; font:800 8px/1 Arial,sans-serif; letter-spacing:2px; text-align:center; margin:0 0 6px; }
     .player-display { position:relative; height:39px; border:2px solid #704b5a; border-radius:6px; background:linear-gradient(135deg,#47323f,#725064); box-shadow:inset 0 2px 5px rgba(0,0,0,.45),0 1px rgba(255,255,255,.6); display:flex; align-items:center; justify-content:space-evenly; overflow:hidden; }
     .player-reel { width:20px; height:20px; border:3px dotted #f8dce0; border-radius:50%; background:conic-gradient(#f9d2c7 0 18deg,#a56b83 18deg 68deg,#f9d2c7 68deg 90deg,#a56b83 90deg 140deg,#f9d2c7 140deg 162deg,#a56b83 162deg 212deg,#f9d2c7 212deg 234deg,#a56b83 234deg 284deg,#f9d2c7 284deg 306deg,#a56b83 306deg); animation:player-reel-spin 1.6s linear infinite; }
     .player-reel:last-child { animation-direction:reverse; }
@@ -57,8 +56,8 @@
     @keyframes player-reel-spin { to { transform:rotate(360deg); } }
     .spotify-panel { position:absolute; top:108px; left:50%; transform:translateX(-50%); width:min(330px,calc(100vw - 28px)); padding:11px; border:1px solid rgba(255,255,255,.85); border-radius:16px; background:rgba(255,250,247,.88); box-shadow:0 16px 42px rgba(73,37,56,.23); backdrop-filter:blur(17px); }
     .spotify-panel[hidden] { display:none; }.spotify-panel iframe { display:block; width:100%; height:152px; border:0; border-radius:10px; }.spotify-close { position:absolute; z-index:1; right:17px; top:17px; width:28px; height:28px; border:0; border-radius:50%; background:rgba(255,255,255,.87); color:var(--ink); font-size:1.2rem; cursor:pointer; }
-    @media(max-width:480px) { .music-dock { top:8px; }.tape-player { width:112px; height:70px; padding:6px 8px; border-radius:10px; }.tape-player::before { inset:4px; border-radius:6px; }.player-brand { font-size:6px; letter-spacing:1.5px; margin-bottom:4px; }.player-display { height:28px; border-width:1.5px; }.player-reel { width:14px; height:14px; border-width:2px; }.player-reel::after { width:4px; height:4px; margin:3px; }.player-tape-line { bottom:3px; width:22px; height:3px; }.player-controls { gap:5px; margin-top:5px; }.player-control { width:14px; height:5px; }.player-control:nth-child(2) { width:18px; }.spotify-panel { top:79px; } }
-    @media(max-width:360px) { .tape-player { width:98px; height:62px; padding:5px 7px; }.player-brand { margin-bottom:3px; }.player-display { height:25px; }.player-reel { width:12px; height:12px; }.player-controls { margin-top:4px; } }
+    @media(max-width:480px) { .music-dock { top:8px; }.tape-player { width:112px; height:70px; padding:6px 8px; border-radius:10px; }.tape-player::before { inset:4px; border-radius:6px; }.player-display { height:28px; border-width:1.5px; }.player-reel { width:14px; height:14px; border-width:2px; }.player-reel::after { width:4px; height:4px; margin:3px; }.player-tape-line { bottom:3px; width:22px; height:3px; }.player-controls { gap:5px; margin-top:5px; }.player-control { width:14px; height:5px; }.player-control:nth-child(2) { width:18px; }.spotify-panel { top:79px; } }
+    @media(max-width:360px) { .tape-player { width:98px; height:62px; padding:5px 7px; }.player-display { height:25px; }.player-reel { width:12px; height:12px; }.player-controls { margin-top:4px; } }
     .scene { position:fixed; inset:0; z-index:2; display:grid; place-items:center; padding:90px 6vw 104px; opacity:0; visibility:hidden; transform:translateX(36px) scale(.985); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1), visibility .7s; overflow-y:auto; }
     .scene.active { opacity:1; visibility:visible; transform:none; }
     .scene.leaving { transform:translateX(-36px) scale(.985); }
@@ -290,7 +289,6 @@
   <div id="particles" aria-hidden="true"></div>
   <div class="music-dock">
     <div class="tape-player" aria-label="Decorative retro tape player">
-      <div class="player-brand">STEREO • PLAY</div>
       <div class="player-display" aria-hidden="true">
         <span class="player-reel"></span><span class="player-reel"></span>
         <span class="player-tape-line"></span>
@@ -309,17 +307,15 @@
         </defs>
         <!-- Solid warm-orange tail, kept behind the body -->
         <path class="tail" d="M78 105C43 111 26 91 35 68C41 52 58 52 65 65" fill="none" stroke="#efa95e" stroke-width="18" stroke-linecap="round"/>
-        <!-- Rounded torso with soft, light orange and cream patches -->
-        <ellipse cx="111" cy="105" rx="48" ry="31" fill="#f2b66f"/>
+        <!-- Cream torso with broad, irregular light-orange camouflage patches -->
+        <ellipse cx="111" cy="105" rx="48" ry="31" fill="#fffaf1"/>
         <g clip-path="url(#chibiBodyClip)">
-          <path d="M62 91Q79 79 94 91Q105 106 91 139L65 139Z" fill="#fffaf1"/>
-          <path d="M111 77Q130 82 135 105Q136 123 122 138L101 136Q116 108 111 77Z" fill="#fffaf1"/>
-          <path d="M145 84Q161 94 157 119L146 137L132 132Q146 108 145 84Z" fill="#fffaf1"/>
-          <!-- Irregular orange camouflage patches, not stripes -->
-          <path d="M91 79Q101 75 108 83L111 94Q105 101 96 96L88 89Z" fill="#e99a4f"/>
-          <path d="M119 91Q129 84 138 91L141 101Q136 110 126 107L117 101Z" fill="#d98742"/>
-          <path d="M145 112Q153 105 161 112L159 126L148 133L139 126Z" fill="#f0a85d"/>
-          <path d="M75 112Q83 105 91 111L88 124L77 128L70 121Z" fill="#d98742"/>
+          <!-- Broad, randomly placed patches in one consistent pale orange -->
+          <path d="M65 83Q78 75 91 82Q101 88 97 100Q93 109 81 108Q70 111 62 101Z" fill="#f2b66f"/>
+          <path d="M101 75Q114 72 122 82Q130 91 122 101Q115 108 103 101Q94 94 101 75Z" fill="#f2b66f"/>
+          <path d="M137 84Q151 78 161 91Q168 101 158 111Q149 119 137 110Q130 100 137 84Z" fill="#f2b66f"/>
+          <path d="M83 111Q94 103 106 111Q115 120 106 132Q95 140 82 131Q75 122 83 111Z" fill="#f2b66f"/>
+          <path d="M124 112Q136 104 146 114Q153 123 145 134L128 137Q117 129 124 112Z" fill="#f2b66f"/>
         </g>
         <!-- Four completely white legs and paws -->
         <g class="leg-a"><path d="M77 116Q68 130 68 143Q70 150 83 149L94 146Q98 143 91 137L91 116Z" fill="#fffaf1"/></g>
@@ -327,18 +323,18 @@
         <g class="leg-c"><path d="M132 115Q140 129 142 142Q145 149 157 145L166 139Q169 135 159 130L151 112Z" fill="#fffaf1"/></g>
         <g class="leg-d"><path d="M153 105Q166 115 174 128Q180 135 189 127L195 119Q197 115 187 113L170 97Z" fill="#fffaf1"/></g>
         <!-- Ears sit behind the head and join its upper outer edge; rounded, not pointed -->
-        <path d="M137 49Q132 37 136 27Q139 20 147 27L162 42Z" fill="#efa95e" stroke="#d99550" stroke-width="1.5"/>
+        <path d="M137 49Q132 37 136 27Q139 20 147 27L162 42Z" fill="#efa95e" stroke="#e5b57f" stroke-width="1.5"/>
         <path d="M143 38Q140 31 143 29Q147 29 153 40Z" fill="#e9a0a0"/>
         <path d="M187 42L202 27Q210 21 214 29Q218 39 209 51Z" fill="#efa95e" stroke="#d99550" stroke-width="1.5"/>
         <path d="M197 40L207 30Q211 29 211 34L204 44Z" fill="#e9a0a0"/>
         <!-- Large round head: mostly white, with soft orange fur framing the sides and crown -->
         <circle cx="174" cy="66" r="43" fill="#fffaf1" stroke="#e5b57f" stroke-width="2"/>
         <g clip-path="url(#chibiHeadClip)">
-          <path d="M127 25Q143 19 158 27Q169 35 165 48Q160 56 151 54Q141 49 137 63Q131 76 124 72Z" fill="#f0b36c"/>
+          <path d="M127 25Q143 19 158 27Q169 35 165 48Q160 56 151 54Q141 49 137 63Q131 76 124 72Z" fill="#f2b66f"/>
           <path d="M190 22Q211 22 222 42L224 69Q216 61 209 64Q201 66 202 80Q199 91 190 94Q195 76 187 65Q181 52 188 41Z" fill="#f0b36c"/>
           <path d="M143 48Q151 53 150 66Q149 78 139 85L128 82Q141 68 143 48Z" fill="#fffaf1"/>
           <path d="M201 48Q211 56 212 72Q211 83 203 89L194 84Q205 68 201 48Z" fill="#fffaf1"/>
-          <path d="M166 22Q177 18 184 27L182 39Q175 45 166 39L160 31Z" fill="#e99a4f"/>
+          <path d="M166 22Q177 18 184 27L182 39Q175 45 166 39L160 31Z" fill="#f2b66f"/>
         </g>
         <!-- Eyes and small, simple chibi expression -->
         <ellipse cx="158" cy="66" rx="5.5" ry="8" fill="#654638"/>
