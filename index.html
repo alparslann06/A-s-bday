@@ -315,14 +315,17 @@
           <path d="M62 91Q79 79 94 91Q105 106 91 139L65 139Z" fill="#fffaf1"/>
           <path d="M111 77Q130 82 135 105Q136 123 122 138L101 136Q116 108 111 77Z" fill="#fffaf1"/>
           <path d="M145 84Q161 94 157 119L146 137L132 132Q146 108 145 84Z" fill="#fffaf1"/>
-          <path d="M86 78Q99 89 94 103" fill="none" stroke="#e9a45b" stroke-width="5" stroke-linecap="round"/>
-          <path d="M128 78Q139 91 134 102" fill="none" stroke="#e9a45b" stroke-width="5" stroke-linecap="round"/>
+          <!-- Irregular orange camouflage patches, not stripes -->
+          <path d="M91 79Q101 75 108 83L111 94Q105 101 96 96L88 89Z" fill="#e99a4f"/>
+          <path d="M119 91Q129 84 138 91L141 101Q136 110 126 107L117 101Z" fill="#d98742"/>
+          <path d="M145 112Q153 105 161 112L159 126L148 133L139 126Z" fill="#f0a85d"/>
+          <path d="M75 112Q83 105 91 111L88 124L77 128L70 121Z" fill="#d98742"/>
         </g>
-        <!-- Four legs, with clearly white paws on every foot -->
-        <g class="leg-a"><path d="M77 116Q68 130 68 143Q70 150 83 149L94 146Q98 143 91 137L91 116Z" fill="#efb36d"/><path d="M68 140Q78 137 93 143Q98 149 88 151L72 151Q65 148 68 140Z" fill="#fffaf1"/></g>
-        <g class="leg-b"><path d="M105 119Q99 133 102 144Q105 150 118 148L129 144Q132 141 124 135L121 117Z" fill="#f0b36c"/><path d="M101 141Q112 137 127 142Q133 148 123 151L107 151Q100 148 101 141Z" fill="#fffaf1"/></g>
-        <g class="leg-c"><path d="M132 115Q140 129 142 142Q145 149 157 145L166 139Q169 135 159 130L151 112Z" fill="#efb36d"/><path d="M141 140Q152 136 165 137Q171 143 162 149L147 151Q140 148 141 140Z" fill="#fffaf1"/></g>
-        <g class="leg-d"><path d="M153 105Q166 115 174 128Q180 135 189 127L195 119Q197 115 187 113L170 97Z" fill="#f0b36c"/><path d="M174 125Q184 118 194 118Q201 124 193 132L181 136Q173 134 174 125Z" fill="#fffaf1"/></g>
+        <!-- Four completely white legs and paws -->
+        <g class="leg-a"><path d="M77 116Q68 130 68 143Q70 150 83 149L94 146Q98 143 91 137L91 116Z" fill="#fffaf1"/></g>
+        <g class="leg-b"><path d="M105 119Q99 133 102 144Q105 150 118 148L129 144Q132 141 124 135L121 117Z" fill="#fffaf1"/></g>
+        <g class="leg-c"><path d="M132 115Q140 129 142 142Q145 149 157 145L166 139Q169 135 159 130L151 112Z" fill="#fffaf1"/></g>
+        <g class="leg-d"><path d="M153 105Q166 115 174 128Q180 135 189 127L195 119Q197 115 187 113L170 97Z" fill="#fffaf1"/></g>
         <!-- Ears sit behind the head and join its upper outer edge; rounded, not pointed -->
         <path d="M137 49Q132 37 136 27Q139 20 147 27L162 42Z" fill="#efa95e" stroke="#d99550" stroke-width="1.5"/>
         <path d="M143 38Q140 31 143 29Q147 29 153 40Z" fill="#e9a0a0"/>
@@ -335,7 +338,7 @@
           <path d="M190 22Q211 22 222 42L224 69Q216 61 209 64Q201 66 202 80Q199 91 190 94Q195 76 187 65Q181 52 188 41Z" fill="#f0b36c"/>
           <path d="M143 48Q151 53 150 66Q149 78 139 85L128 82Q141 68 143 48Z" fill="#fffaf1"/>
           <path d="M201 48Q211 56 212 72Q211 83 203 89L194 84Q205 68 201 48Z" fill="#fffaf1"/>
-          <path d="M156 25Q166 36 164 45" fill="none" stroke="#e9a45b" stroke-width="4" stroke-linecap="round"/>
+          <path d="M166 22Q177 18 184 27L182 39Q175 45 166 39L160 31Z" fill="#e99a4f"/>
         </g>
         <!-- Eyes and small, simple chibi expression -->
         <ellipse cx="158" cy="66" rx="5.5" ry="8" fill="#654638"/>
@@ -481,7 +484,7 @@ e0YxZWs+SU17ZIsI98L3kxV+i0uyeJ5zo3msi6KLqsadi6iLlYOPi4+LkqOXoIu5i7Rci0yLb35UfGqF
     const storyNext = document.querySelector('#storyNext');
     const replayStory = document.querySelector('#replayStory');
     const backgroundMusic = document.querySelector('#backgroundMusic');
-    let current = 0, touchStart = null, gateOpen = false, letterOpened = false, wishTaps = 0;
+    let current = 0, gateOpen = false, letterOpened = false, wishTaps = 0;
     const wishGate = document.querySelector('[data-wish-gate]');
     const wishCake = document.querySelector('#wishCake');
     const wishInstruction = document.querySelector('#wishInstruction');
@@ -579,8 +582,6 @@ e0YxZWs+SU17ZIsI98L3kxV+i0uyeJ5zo3msi6KLqsadi6iLlYOPi4+LkqOXoIu5i7Rci0yLb35UfGqF
     });
     document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>showScene(current+1)));
     document.addEventListener('keydown',e=>{ if (document.querySelector('dialog[open]')) return; if(current===0 && !gateOpen && (e.key==='Enter'||e.key===' ')){e.preventDefault();blowCandle();return;} if(e.key==='ArrowRight') showScene(current+1); if(e.key==='ArrowLeft') showScene(current-1); });
-    document.addEventListener('touchstart',e=>touchStart=e.changedTouches[0].clientX,{passive:true});
-    document.addEventListener('touchend',e=>{ if(touchStart===null)return; const d=e.changedTouches[0].clientX-touchStart; if(Math.abs(d)>55)showScene(current+(d<0?1:-1)); touchStart=null; },{passive:true});
 
     const particleLayer = document.querySelector('#particles'), reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduced) {
