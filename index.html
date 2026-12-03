@@ -405,7 +405,7 @@
         <h2 id="pinterestTitle">reminded of <span class="accent">you, of us</span></h2>
         <div class="pinterest-board" aria-label="Pinterest board">
           <a data-pin-do="embedBoard" data-pin-board-width="560" data-pin-scale-height="430" data-pin-scale-width="110" href="https://uk.pinterest.com/3rennn_/a/"></a>
-          <p class="pinterest-fallback">If the board does not load, <a href="https://uk.pinterest.com/3rennn_/a/" target="_blank" rel="noopener noreferrer">open the Pinterest board</a>.</p>
+          <p class="pinterest-fallback">If it doesn’t load, just open here: <a href="https://uk.pinterest.com/3rennn_/a/" target="_blank" rel="noopener noreferrer">𝓐</a></p>
         </div>
         <div class="button-row"><button class="button secondary replay-icon-button" id="replayStory" type="button" aria-label="Replay story" title="Replay story">↻</button></div>
       </div>
@@ -509,6 +509,7 @@ e0YxZWs+SU17ZIsI98L3kxV+i0uyeJ5zo3msi6KLqsadi6iLlYOPi4+LkqOXoIu5i7Rci0yLb35UfGqF
       }
       headingTimers.set(heading, setTimeout(typeNext, 260));
     }
+    typeHeading(document.querySelector("#openingTitle"));
     async function playBackgroundMusic() {
       if (!backgroundMusic.paused) return;
       try {
