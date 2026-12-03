@@ -487,6 +487,28 @@ e0YxZWs+SU17ZIsI98L3kxV+i0uyeJ5zo3msi6KLqsadi6iLlYOPi4+LkqOXoIu5i7Rci0yLb35UfGqF
     const letterReveal = document.querySelector('#letterReveal');
     const letterPaper = document.querySelector('#letterPaper');
     function updateStoryArrow() { storyNext.hidden = !gateOpen || current === scenes.length - 1 || (current === 1 && !letterOpened); }
+    const headingTimers = new WeakMap();
+    function typeHeading(heading) {
+      if (!heading) return;
+      const previousTimer = headingTimers.get(heading);
+      if (previousTimer) clearTimeout(previousTimer);
+      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push({ node: walker.currentNode, text: walker.currentNode.nodeValue });
+      nodes.forEach(item => { item.node.nodeValue = ''; });
+      let nodeIndex = 0, charIndex = 0;
+      function typeNext() {
+        while (nodeIndex < nodes.length && charIndex >= nodes[nodeIndex].text.length) {
+          nodeIndex++;
+          charIndex = 0;
+        }
+        if (nodeIndex >= nodes.length) return;
+        const item = nodes[nodeIndex];
+        item.node.nodeValue += item.text.charAt(charIndex++);
+        headingTimers.set(heading, setTimeout(typeNext, 42));
+      }
+      headingTimers.set(heading, setTimeout(typeNext, 260));
+    }
     async function playBackgroundMusic() {
       if (!backgroundMusic.paused) return;
       try {
@@ -520,7 +542,9 @@ e0YxZWs+SU17ZIsI98L3kxV+i0uyeJ5zo3msi6KLqsadi6iLlYOPi4+LkqOXoIu5i7Rci0yLb35UfGqF
       }
       progress.style.width = ((current+1) / scenes.length * 100) + '%';
       updateStoryArrow();
-      active.querySelector('h1,h2')?.focus?.({preventScroll:true});
+      const activeHeading = active.querySelector('h1,h2,h3');
+      typeHeading(activeHeading);
+      activeHeading?.focus?.({preventScroll:true});
     }
     const cakeCandles = [...wishCake.querySelectorAll('.candle')];
     function blowCandle() {
@@ -563,6 +587,7 @@ e0YxZWs+SU17ZIsI98L3kxV+i0uyeJ5zo3msi6KLqsadi6iLlYOPi4+LkqOXoIu5i7Rci0yLb35UfGqF
       current = 0; gateOpen = false; letterOpened = false; wishTaps = 0;
       scenes.forEach((scene,index)=>{ scene.classList.remove('active','leaving'); scene.setAttribute('aria-hidden',String(index!==0)); });
       scenes[0].classList.add('active');
+      typeHeading(scenes[0].querySelector('h1,h2,h3'));
       progress.style.width = (100 / scenes.length) + '%';
       wishCake.classList.remove('blown');
       cakeCandles.forEach(candle => candle.classList.remove('extinguished'));
