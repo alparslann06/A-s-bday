@@ -262,38 +262,55 @@
   <div class="cat-chase" aria-hidden="true">
     <div class="yarn-ball"></div>
     <div class="ginger-cat">
-      <svg class="cat-illustration" viewBox="0 0 280 150" role="img" aria-label="A detailed orange tabby cat running after a ball of yarn">
+      <svg class="cat-illustration" viewBox="0 0 260 160" role="img" aria-label="A cute chibi orange-and-white tabby cat running">
         <defs>
-          <linearGradient id="gingerFur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc879"/><stop offset=".48" stop-color="#e9953f"/><stop offset="1" stop-color="#bd682d"/></linearGradient>
-          <linearGradient id="creamFur" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff9e9"/><stop offset="1" stop-color="#ead8bd"/></linearGradient>
-          <linearGradient id="innerEar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e98d91"/><stop offset="1" stop-color="#b95c62"/></linearGradient>
+          <clipPath id="chibiHeadClip"><circle cx="174" cy="66" r="43"/></clipPath>
+          <clipPath id="chibiBodyClip"><ellipse cx="111" cy="105" rx="48" ry="31"/></clipPath>
         </defs>
-        <g class="tail">
-          <path d="M82 91C49 104 25 92 27 65C28 48 40 37 53 43C64 48 59 63 49 62" fill="none" stroke="#b96c32" stroke-width="22" stroke-linecap="round"/>
-          <path d="M82 91C49 104 25 92 27 65C28 48 40 37 53 43" fill="none" stroke="url(#gingerFur)" stroke-width="17" stroke-linecap="round"/>
-          <path d="M31 59q8-8 16-3M35 81q8-7 17-4" fill="none" stroke="#a85d2e" stroke-width="4" stroke-linecap="round"/>
+        <!-- Curled, fluffy tail -->
+        <path class="tail" d="M78 105C43 111 26 91 35 68C41 52 58 52 65 65" fill="none" stroke="#e99a49" stroke-width="17" stroke-linecap="round"/>
+        <path d="M42 57C51 53 59 58 64 68" fill="none" stroke="#fff7e9" stroke-width="10" stroke-linecap="round"/>
+        <!-- Soft rounded body with flowing orange-and-cream tabby bands -->
+        <ellipse cx="111" cy="105" rx="48" ry="31" fill="#f5ad5d"/>
+        <g clip-path="url(#chibiBodyClip)">
+          <path d="M60 82Q82 95 73 130L91 139Q104 111 91 83Z" fill="#fff8eb"/>
+          <path d="M99 72Q119 95 105 134L124 138Q143 100 120 73Z" fill="#fff8eb"/>
+          <path d="M137 78Q154 101 139 130L157 126Q169 98 153 77Z" fill="#fff8eb"/>
+          <path d="M75 78Q89 91 84 104" fill="none" stroke="#dc853d" stroke-width="7" stroke-linecap="round"/>
+          <path d="M116 76Q130 91 124 105" fill="none" stroke="#dc853d" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <path d="M58 83C63 56 93 48 129 54C158 58 177 75 179 97C181 117 157 129 116 127C78 126 51 111 58 83Z" fill="url(#gingerFur)" stroke="#9d592f" stroke-width="2"/>
-        <path d="M104 104C121 96 150 98 167 112C157 126 133 132 108 125C96 121 94 112 104 104Z" fill="url(#creamFur)"/>
-        <path d="M81 61q12 10 7 29M108 54q12 12 7 29M137 58q12 11 8 26M161 71q9 9 5 20" fill="none" stroke="#b96931" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-        <g class="leg-a"><path d="M78 105C75 116 67 126 66 137Q66 144 77 143L94 141Q99 139 94 132L91 111Z" fill="url(#gingerFur)" stroke="#9d592f" stroke-width="1.8"/><path d="M67 137q8-5 15 1q5-5 11-2" fill="none" stroke="#f8e7cf" stroke-width="5" stroke-linecap="round"/></g>
-        <g class="leg-b"><path d="M105 111C105 123 101 131 101 139Q102 145 113 143L128 141Q133 139 127 132L123 111Z" fill="url(#gingerFur)" stroke="#9d592f" stroke-width="1.8"/><path d="M102 138q8-5 14 1q5-5 10-2" fill="none" stroke="#f8e7cf" stroke-width="5" stroke-linecap="round"/></g>
-        <g class="leg-c"><path d="M148 105C151 117 151 127 154 138Q156 144 166 141L180 137Q185 134 177 129L169 105Z" fill="url(#gingerFur)" stroke="#9d592f" stroke-width="1.8"/><path d="M155 137q8-6 14 0q5-6 10-4" fill="none" stroke="#f8e7cf" stroke-width="5" stroke-linecap="round"/></g>
-        <g class="leg-d"><path d="M171 99C178 110 182 120 188 130Q192 136 201 130L212 121Q216 117 207 114L190 95Z" fill="url(#gingerFur)" stroke="#9d592f" stroke-width="1.8"/><path d="M190 128q7-7 14-3q4-6 9-7" fill="none" stroke="#f8e7cf" stroke-width="5" stroke-linecap="round"/></g>
-        <path d="M158 63C174 49 193 45 207 55C219 63 220 81 210 94C201 107 182 108 167 98C154 89 149 74 158 63Z" fill="url(#gingerFur)" stroke="#9d592f" stroke-width="2"/>
-        <path d="M161 65Q154 42 164 29Q170 22 178 35L187 52Z" fill="url(#gingerFur)" stroke="#9d592f" stroke-width="2"/>
-        <path d="M194 53Q204 26 217 31Q227 36 218 65Z" fill="url(#gingerFur)" stroke="#9d592f" stroke-width="2"/>
-        <path d="M164 45Q165 34 170 38L177 52Z" fill="url(#innerEar)"/><path d="M204 52Q212 37 218 39Q220 45 213 58Z" fill="url(#innerEar)"/>
-        <path d="M177 51q8 8 14 2M190 47q7 6 13 1" fill="none" stroke="#b96730" stroke-width="4" stroke-linecap="round"/>
-        <path d="M164 68C174 59 184 61 190 70C195 78 188 89 177 89C166 88 159 78 164 68Z" fill="#fff7e8"/>
-        <path d="M193 68C201 59 212 64 214 74C215 83 207 90 198 88C189 85 187 76 193 68Z" fill="#fff7e8"/>
-        <g fill="#a8c66d" stroke="#f7edcf" stroke-width="2"><ellipse cx="177" cy="69" rx="5" ry="7"/><ellipse cx="203" cy="69" rx="5" ry="7"/></g>
-        <g fill="#34282a"><ellipse cx="178" cy="69" rx="2" ry="5"/><ellipse cx="204" cy="69" rx="2" ry="5"/></g>
-        <g fill="#fff"><circle cx="179" cy="67" r="1.4"/><circle cx="205" cy="67" r="1.4"/></g>
-        <path d="M184 83q6-6 11 0q-5 7-11 0Z" fill="#d87878" stroke="#9c5551" stroke-width="1"/>
-        <path d="M189 88q-5 8-12 3m12-3q5 8 12 3" fill="none" stroke="#754b42" stroke-width="1.5" stroke-linecap="round"/>
-        <g fill="none" stroke="#81584a" stroke-width="1.2" stroke-linecap="round"><path d="M181 87l-20-3m21 7-22 4m43-8 18-4m-18 8 20 3"/></g>
-        <path d="M165 61q8 4 13 0M194 58q8 5 14 0" fill="none" stroke="#a85d2e" stroke-width="3" stroke-linecap="round"/>
+        <!-- Four short rounded running legs -->
+        <g class="leg-a"><path d="M77 119Q69 132 68 143Q69 150 83 149L94 147Q98 144 91 138L91 119Z" fill="#f4b66e"/><path d="M69 143Q79 139 91 145" fill="none" stroke="#fff8eb" stroke-width="7" stroke-linecap="round"/></g>
+        <g class="leg-b"><path d="M105 122Q99 135 102 145Q105 151 118 148L129 144Q132 141 124 136L121 119Z" fill="#fff8eb"/><path d="M103 142Q113 139 126 143" fill="none" stroke="#e99a49" stroke-width="5" stroke-linecap="round"/></g>
+        <g class="leg-c"><path d="M132 117Q140 130 142 143Q145 150 157 145L166 139Q169 135 159 131L151 114Z" fill="#f4b66e"/><path d="M144 142Q153 137 164 138" fill="none" stroke="#fff8eb" stroke-width="7" stroke-linecap="round"/></g>
+        <g class="leg-d"><path d="M153 107Q166 116 174 129Q180 136 189 128L195 120Q197 116 187 114L170 99Z" fill="#fff8eb"/><path d="M176 128Q183 120 193 119" fill="none" stroke="#e99a49" stroke-width="5" stroke-linecap="round"/></g>
+        <!-- Oversized round chibi head -->
+        <circle cx="174" cy="66" r="43" fill="#f4ae61" stroke="#d88a43" stroke-width="2"/>
+        <g clip-path="url(#chibiHeadClip)">
+          <path d="M126 43Q146 48 143 74Q141 91 129 101L117 91Q135 72 126 43Z" fill="#fff8eb"/>
+          <path d="M155 20Q171 43 158 62Q151 73 153 91L169 103Q179 79 174 59Q171 38 183 20Z" fill="#fff8eb"/>
+          <path d="M195 22Q183 43 198 58Q210 71 203 95L222 91Q232 61 212 43Z" fill="#fff8eb"/>
+          <path d="M145 25Q155 40 150 52M185 20Q194 37 189 49M215 42Q205 52 211 65" fill="none" stroke="#dc853d" stroke-width="7" stroke-linecap="round"/>
+          <path d="M160 14Q173 31 168 42" fill="none" stroke="#dc853d" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <!-- Ears with warm pink centres -->
+        <path d="M139 42L136 8Q137 1 144 7L164 29Z" fill="#e99a49" stroke="#d88a43" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M143 28L142 13L155 29Z" fill="#e9a0a0"/>
+        <path d="M184 28L205 6Q212 1 214 10L210 43Z" fill="#e99a49" stroke="#d88a43" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M195 28L207 13L205 34Z" fill="#e9a0a0"/>
+        <!-- Round eyes, tiny nose and happy mouth -->
+        <ellipse cx="158" cy="66" rx="5.5" ry="8" fill="#654638"/>
+        <ellipse cx="190" cy="66" rx="5.5" ry="8" fill="#654638"/>
+        <circle cx="160" cy="63" r="2" fill="#fff"/>
+        <circle cx="192" cy="63" r="2" fill="#fff"/>
+        <path d="M170 78Q174 74 178 78Q176 84 174 84Q171 83 170 78Z" fill="#d77e82"/>
+        <path d="M174 84Q169 91 163 86M174 84Q180 91 185 86" fill="none" stroke="#8b5b4a" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- Whiskers -->
+        <g fill="none" stroke="#a87558" stroke-width="1.6" stroke-linecap="round">
+          <path d="M151 80L132 76M151 85L131 88M197 80L216 76M197 85L217 89"/>
+        </g>
+        <ellipse cx="145" cy="79" rx="9" ry="6" fill="#fff8eb" opacity=".95"/>
+        <ellipse cx="202" cy="79" rx="9" ry="6" fill="#fff8eb" opacity=".95"/>
       </svg>
     </div>
   </div>
@@ -354,7 +371,7 @@
           <a data-pin-do="embedBoard" data-pin-board-width="560" data-pin-scale-height="430" data-pin-scale-width="110" href="https://uk.pinterest.com/3rennn_/a/"></a>
           <p class="pinterest-fallback">If the board does not load, <a href="https://uk.pinterest.com/3rennn_/a/" target="_blank" rel="noopener noreferrer">open the Pinterest board</a>.</p>
         </div>
-        <div class="button-row"><button class="button secondary" id="replayStory" type="button">↻ Replay story</button></div>
+        <div class="button-row"><button class="button secondary replay-icon-button" id="replayStory" type="button" aria-label="Replay story" title="Replay story">↻</button></div>
       </div>
     </section>
 
