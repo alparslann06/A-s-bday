@@ -245,7 +245,50 @@
 
     @media (max-width:720px) { .scene { padding:66px 5vw 96px; align-items:center; } .top-note { top:18px; } .music-layout { grid-template-columns:1fr; text-align:center; } .music-title { white-space:normal; } .record-wrap { width:180px; margin:auto; } .album-head { display:block; } .album-head p { margin-top:8px; } .gallery { grid-template-rows:130px 130px; } .timeline { grid-template-columns:1fr; gap:10px; } .memory:nth-child(n) { transform:none; } .memory { padding:18px; } .egg-stage { min-height:315px; } .egg-message { padding:5px 64px; font-size:1.1rem; } .button-row { margin-top:23px; } }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; } }
-  </style>
+  
+    /* One candle goes out per tap; each leaves a soft, drifting wisp of smoke. */
+    .wish-cake .candle { transition:filter .45s ease; }
+    .wish-cake .candle .flame { transform-origin:50% 100%; }
+    .wish-cake .candle .smoke { opacity:0; animation:none; pointer-events:none; }
+    .wish-cake .candle.extinguished .flame {
+      animation:flame-gently-out .52s cubic-bezier(.22,.75,.25,1) forwards;
+      filter:blur(1.5px);
+    }
+    .wish-cake .candle.extinguished .smoke {
+      animation:single-smoke-drift 1.55s cubic-bezier(.2,.65,.3,1) .12s both;
+    }
+    @keyframes flame-gently-out {
+      0% { opacity:1; transform:translateX(-50%) rotate(45deg) scale(1); filter:drop-shadow(0 0 8px rgba(255,178,65,.9)); }
+      45% { opacity:.85; transform:translateX(-50%) rotate(58deg) scale(.72,1.15); }
+      100% { opacity:0; transform:translateX(calc(-50% + 5px)) translateY(-5px) rotate(76deg) scale(.08,.35); filter:blur(2px); }
+    }
+    @keyframes single-smoke-drift {
+      0% { opacity:0; transform:translate(-50%,5px) scale(.35); filter:blur(1px); }
+      18% { opacity:.5; }
+      55% { opacity:.34; transform:translate(calc(-50% - 5px),-19px) scale(1.1); }
+      100% { opacity:0; transform:translate(calc(-50% + 9px),-47px) scale(1.65); filter:blur(3px); }
+    }
+    /* The cake stays intact while individual candles go out, then disappears as one piece. */
+    .wish-cake.blown {
+      opacity:0;
+      transform:translateY(18px) scale(.88);
+      filter:blur(5px);
+      pointer-events:none;
+      transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.25,1),filter 1s ease;
+    }
+    .wish-cake.blown .layer,
+    .wish-cake.blown .icing,
+    .wish-cake.blown .plate,
+    .wish-cake.blown .candle,
+    .wish-cake.blown .berry,
+    .wish-cake.blown .cake-crumb { animation:none !important; }
+    .wish-cake.blown .tap-whispers { display:none; }
+    @media(prefers-reduced-motion:reduce) {
+      .wish-cake .candle.extinguished .flame { animation-duration:.01ms; }
+      .wish-cake .candle.extinguished .smoke { animation-duration:.01ms; }
+      .wish-cake.blown { transition-duration:.01ms; }
+    }
+</style>
 </head>
 <body>
   <div id="particles" aria-hidden="true"></div>
@@ -319,13 +362,13 @@
       <div class="content hero">
         <span class="floating one" aria-hidden="true">♥</span><span class="floating two spider-lily" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span><span class="floating three" aria-hidden="true">✦</span>
         <h1 id="openingTitle">Make a wish,<br><span class="accent">pretty angel</span></h1>
-        <button class="wish-cake" id="wishCake" aria-label="Tap repeatedly to blow out the birthday candle">
+        <button class="wish-cake" id="wishCake" aria-label="Tap the cake once for each candle to blow it out">
           <i class="candle one"><b class="flame"></b><b class="smoke"></b></i><i class="candle two"><b class="flame"></b><b class="smoke"></b></i><i class="candle three"><b class="flame"></b><b class="smoke"></b></i><i class="candle four"><b class="flame"></b><b class="smoke"></b></i><i class="candle five"><b class="flame"></b><b class="smoke"></b></i>
           <i class="icing"></i><i class="layer"></i><i class="berry a"></i><i class="berry b"></i><i class="berry c"></i><i class="berry d"></i><i class="berry e"></i><i class="plate"></i>
           <span class="tap-whispers" aria-hidden="true"><span>tap</span><span>tap</span><span>tap</span><span>tap</span><span>tap</span></span>
           <i class="cake-crumb" aria-hidden="true"></i><i class="cake-crumb" aria-hidden="true"></i><i class="cake-crumb" aria-hidden="true"></i><i class="cake-crumb" aria-hidden="true"></i><i class="cake-crumb" aria-hidden="true"></i><i class="cake-crumb" aria-hidden="true"></i>
         </button>
-        <p class="sr-only" id="wishInstruction" aria-live="polite">0 of 8 taps to blow out the candles.</p>
+        <p class="sr-only" id="wishInstruction" aria-live="polite">0 of 5 candles blown out.</p>
         <button class="button" id="enterStory" data-next hidden>pspspsps <span aria-hidden="true">→</span></button>
       </div>
     </section>
@@ -483,14 +526,28 @@ e0YxZWs+SU17ZIsI98L3kxV+i0uyeJ5zo3msi6KLqsadi6iLlYOPi4+LkqOXoIu5i7Rci0yLb35UfGqF
       updateStoryArrow();
       active.querySelector('h1,h2')?.focus?.({preventScroll:true});
     }
+    const cakeCandles = [...wishCake.querySelectorAll('.candle')];
     function blowCandle() {
-      if (gateOpen) return;
-      wishTaps = Math.min(wishTaps + 1, 8);
-      wishInstruction.textContent = `${wishTaps} of 8 taps to blow out the candles.`;
-      wishCake.animate([{transform:'scale(1)'},{transform:'scale(.95) rotate(-1deg)'},{transform:'scale(1)'}], {duration:180, easing:'ease-out'});
-      if (wishTaps === 8) {
-        gateOpen = true; wishCake.classList.add('blown'); enterStory.hidden = false;
-        updateStoryArrow(); enterStory.focus();
+      if (gateOpen || wishTaps >= cakeCandles.length) return;
+      const candle = cakeCandles[wishTaps];
+      wishTaps += 1;
+      candle.classList.add('extinguished');
+      wishInstruction.textContent = `${wishTaps} of ${cakeCandles.length} candles blown out.`;
+      wishCake.animate(
+        [{transform:'translateY(0) scale(1)'},{transform:'translateY(2px) scale(.985)'},{transform:'translateY(0) scale(1)'}],
+        {duration:360, easing:'cubic-bezier(.2,.75,.25,1)'}
+      );
+      if (wishTaps === cakeCandles.length) {
+        gateOpen = true;
+        // Let the final candle's smoke drift away before the whole cake gently fades.
+        setTimeout(() => {
+          wishCake.classList.add('blown');
+          setTimeout(() => {
+            enterStory.hidden = false;
+            updateStoryArrow();
+            enterStory.focus();
+          }, 1050);
+        }, 1250);
       }
     }
     wishGate.addEventListener('pointerdown', event => { if (event.pointerType !== 'mouse' || event.button === 0) blowCandle(); });
@@ -512,7 +569,8 @@ e0YxZWs+SU17ZIsI98L3kxV+i0uyeJ5zo3msi6KLqsadi6iLlYOPi4+LkqOXoIu5i7Rci0yLb35UfGqF
       scenes[0].classList.add('active');
       progress.style.width = (100 / scenes.length) + '%';
       wishCake.classList.remove('blown');
-      wishInstruction.textContent = 'Tap the cake 8 times to blow out the candles.';
+      cakeCandles.forEach(candle => candle.classList.remove('extinguished'));
+      wishInstruction.textContent = '0 of 5 candles blown out.';
       enterStory.hidden = true;
       openLetter.disabled = false;
       openLetter.setAttribute('aria-expanded','false');
