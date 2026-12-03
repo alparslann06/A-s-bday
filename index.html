@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#f7d7df" />
-  <title>A birthday story, for you</title>
+  <title>For my Amina</title>
   <style>
     :root { --ink:#422b3b; --muted:#7b5a6a; --rose:#ce6585; --rose-dark:#a54567; --blush:#f9dce5; --lilac:#e9dcf5; --cream:#fffaf5; --gold:#bf8851; --line:rgba(91,46,68,.14); --shadow:0 25px 60px rgba(107,59,82,.16); --title-font:Georgia,"Times New Roman",serif; --body-font:"Segoe UI",Arial,sans-serif; }
     * { box-sizing:border-box; }
@@ -18,7 +18,7 @@
     .cursor-spark { position:absolute; width:10px; height:10px; border-radius:50% 50% 50% 0; background:var(--rose); transform:translate(-50%,-50%) rotate(-45deg); opacity:.75; animation:pop .75s ease-out forwards; }
     @keyframes drift { to { transform:translate(var(--x),var(--y)) rotate(120deg); opacity:.12; } }
     @keyframes pop { to { transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(90deg) scale(.1); opacity:0; } }
-    .cat-chase { position:fixed; z-index:4; left:0; top:0; width:300px; height:132px; pointer-events:none; animation:cat-route 18s linear infinite; filter:drop-shadow(0 10px 8px rgba(73,39,50,.16)); }
+    .cat-chase { position:fixed; z-index:4; left:0; top:0; width:300px; height:132px; pointer-events:none; animation:cat-route 14s linear infinite; filter:drop-shadow(0 10px 8px rgba(73,39,50,.16)); }
     .yarn-ball { position:absolute; left:229px; bottom:21px; width:38px; height:38px; border-radius:50%; background:repeating-radial-gradient(circle at 28% 26%,transparent 0 4px,rgba(255,224,239,.7) 5px 6px,transparent 7px 10px),linear-gradient(135deg,#e98aaa,#bd5479); box-shadow:inset -7px -7px rgba(123,50,80,.22),2px 4px 4px rgba(91,46,68,.18); animation:yarn-bounce .52s ease-in-out infinite alternate; }
     .yarn-ball::after { content:""; position:absolute; width:62px; height:24px; left:22px; top:15px; border-top:2px solid rgba(190,83,121,.66); border-radius:50%; transform:rotate(-18deg); }
     .ginger-cat { position:absolute; left:61px; bottom:13px; width:142px; height:92px; animation:cat-bob .46s ease-in-out infinite; }
@@ -38,15 +38,27 @@
     /* Side-on ginger-and-white cat: tail, muzzle, and limbs follow the same anatomy as the reference drawing. */
     .cat-chase { width:330px; height:145px; }.yarn-ball { left:275px; bottom:23px; }
     .ginger-cat { left:16px; bottom:4px; width:250px; height:130px; animation:none; }
-    .cat-illustration { display:block; width:250px; height:130px; overflow:visible; filter:drop-shadow(0 6px 5px rgba(69,40,45,.14)); animation:cat-svg-bob .44s ease-in-out infinite; }
-    .cat-illustration .tail { transform-box:fill-box; transform-origin:100% 76%; animation:cat-tail-swing .72s ease-in-out infinite alternate; }.cat-illustration .leg-a,.cat-illustration .leg-c { transform-box:fill-box; transform-origin:50% 0; animation:cat-leg-a .44s ease-in-out infinite; }.cat-illustration .leg-b,.cat-illustration .leg-d { transform-box:fill-box; transform-origin:50% 0; animation:cat-leg-b .44s ease-in-out infinite; }
+    .cat-illustration { display:block; width:250px; height:130px; overflow:visible; filter:drop-shadow(0 6px 5px rgba(69,40,45,.14)); animation:cat-svg-bob .38s ease-in-out infinite; }
+    .cat-illustration .tail { transform-box:fill-box; transform-origin:100% 76%; animation:cat-tail-swing .72s ease-in-out infinite alternate; }.cat-illustration .leg-a,.cat-illustration .leg-c { transform-box:fill-box; transform-origin:50% 0; animation:cat-leg-a .38s ease-in-out infinite; }.cat-illustration .leg-b,.cat-illustration .leg-d { transform-box:fill-box; transform-origin:50% 0; animation:cat-leg-b .38s ease-in-out infinite; }
     .cat-illustration .pupil { animation:cat-blink 5s step-end infinite; transform-box:fill-box; transform-origin:center; }
     @keyframes cat-svg-bob { 0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)} } @keyframes cat-tail-swing { from{transform:rotate(-8deg)}to{transform:rotate(10deg)} } @keyframes cat-leg-a { 0%,100%{transform:rotate(16deg)}50%{transform:rotate(-18deg)} } @keyframes cat-leg-b { 0%,100%{transform:rotate(-18deg)}50%{transform:rotate(16deg)} } @keyframes cat-blink { 0%,92%,100%{transform:scaleY(1)}94%,98%{transform:scaleY(.08)} }
-    .music-dock { position:fixed; z-index:10; top:18px; left:18px; }
-    .cassette-toggle { position:relative; width:104px; height:67px; padding:0; border:2px solid #5d3543; border-radius:8px; cursor:pointer; overflow:hidden; background:linear-gradient(145deg,#f7c8d5,#d5809d 62%,#b6617e); box-shadow:0 8px 18px rgba(76,37,55,.2),inset 0 1px rgba(255,255,255,.65); transition:transform .2s ease; }
+    .music-dock { position:fixed; z-index:10; top:18px; left:18px; display:flex; align-items:center; gap:9px; }
+    .music-control { min-height:39px; display:flex; align-items:center; gap:7px; padding:0 12px; border:1px solid rgba(93,53,67,.35); border-radius:999px; background:rgba(255,250,247,.92); color:#704254; box-shadow:0 6px 15px rgba(76,37,55,.15); cursor:pointer; font-size:.83rem; }
+    .music-control:hover { background:#fff; transform:translateY(-1px); }
+    .music-control-icon { font-size:1rem; font-weight:700; }
+    .music-control-text { white-space:nowrap; }
+    @media(max-width:480px) { .music-dock { top:12px; left:12px; gap:6px; }.cassette-toggle { width:96px; height:66px; }.music-control { padding:0 9px; font-size:.75rem; } }
+    .cassette-toggle { position:relative; width:116px; height:76px; padding:0; border:2px solid #583747; border-radius:9px; cursor:pointer; overflow:hidden; background:linear-gradient(145deg,#f9d9df 0%,#e8a6b8 48%,#c87591 100%); box-shadow:0 8px 18px rgba(76,37,55,.2),inset 0 2px 3px rgba(255,255,255,.8),inset 0 -4px 7px rgba(95,44,65,.2); transition:transform .2s ease; }
+    .cassette-toggle::before { content:""; position:absolute; inset:4px; border:1px solid rgba(93,53,67,.38); border-radius:5px; pointer-events:none; }
+    .cassette-toggle::after { content:"A • 90"; position:absolute; right:7px; top:5px; color:#7a4055; font-size:7px; font-weight:700; letter-spacing:.12em; }
     .cassette-toggle:hover { transform:translateY(-2px) rotate(-2deg); }.cassette-toggle:focus-visible { outline:3px solid #7355a4; outline-offset:4px; }
-    .cassette-label { position:absolute; z-index:1; left:17px; right:17px; top:10px; height:29px; border:1px solid rgba(92,47,65,.43); border-radius:3px; background:linear-gradient(#fff8ea,#f4dfcb); color:#774153; font-size:.61rem; letter-spacing:.1em; text-transform:uppercase; display:grid; place-items:center; }
-    .cassette-window { position:absolute; left:22px; right:22px; bottom:9px; height:25px; border:2px solid rgba(79,45,56,.75); border-radius:5px; background:#4e3340; display:flex; justify-content:space-around; align-items:center; }
+    .cassette-label { position:absolute; z-index:1; left:13px; right:13px; top:10px; height:31px; border:1px solid rgba(92,47,65,.5); border-radius:3px; background:linear-gradient(#fffaf0,#f2dfd0); color:#774153; font-size:.58rem; letter-spacing:.12em; text-transform:uppercase; display:grid; place-items:center; box-shadow:inset 0 1px 2px rgba(255,255,255,.9); }
+    .cassette-label::after { content:"STEREO • HIGH POSITION"; position:absolute; bottom:3px; font-size:5px; letter-spacing:.12em; opacity:.72; }
+    .cassette-screws { position:absolute; inset:0; pointer-events:none; }
+    .cassette-screws::before,.cassette-screws::after { content:""; position:absolute; top:5px; width:4px; height:4px; border-radius:50%; background:#855268; box-shadow:inset 0 1px 1px rgba(255,255,255,.7); }
+    .cassette-screws::before { left:5px; }.cassette-screws::after { right:5px; }
+    .cassette-window { position:absolute; left:18px; right:18px; bottom:8px; height:27px; border:2px solid rgba(79,45,56,.85); border-radius:5px; background:linear-gradient(#392633,#684455); display:flex; justify-content:space-around; align-items:center; box-shadow:inset 0 2px 4px rgba(0,0,0,.4),0 1px rgba(255,255,255,.5); }
+    .cassette-window::after { content:""; position:absolute; left:50%; bottom:2px; width:23px; height:5px; transform:translateX(-50%); border-radius:2px; background:#d9a3b2; opacity:.8; }
     .cassette-reel { width:17px; height:17px; border:3px dotted #fae8dc; border-radius:50%; background:conic-gradient(#f9d2c7 0 18deg,#805064 18deg 68deg,#f9d2c7 68deg 90deg,#805064 90deg 140deg,#f9d2c7 140deg 162deg,#805064 162deg 212deg,#f9d2c7 212deg 234deg,#805064 234deg 284deg,#f9d2c7 284deg 306deg,#805064 306deg); animation:cassette-spin 1.6s linear infinite; }
     .cassette-reel:last-child { animation-direction:reverse; }.cassette-reel::after { content:""; display:block; width:5px; height:5px; margin:3px; border-radius:50%; background:#f7e2d5; }
     @keyframes cassette-spin { to { transform:rotate(360deg); } }
@@ -167,8 +179,8 @@
     .letter-reveal.open .letter-paper { animation:letter-unfold 1s cubic-bezier(.19,.85,.28,1) both; }
     @keyframes letter-unfold { 0%{opacity:0;transform:translateY(42px) scaleY(.14) rotateX(-38deg)} 55%{opacity:1;transform:translateY(-8px) scaleY(1.025) rotateX(2deg)} 100%{opacity:1;transform:none} }
 
-    .music-layout { display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(22px,5vw,55px); align-items:center; text-align:left; }
-    .record-wrap { aspect-ratio:1; display:grid; place-items:center; position:relative; }
+    .music-layout { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; text-align:center; width:min(100%,760px); margin-inline:auto; }
+    .record-wrap { display:none; }
     .record { width:min(100%,325px); aspect-ratio:1; border-radius:50%; background:repeating-radial-gradient(circle,#2c2028 0 3px,#171217 4px 8px); box-shadow:inset 0 0 0 23px #21171d,0 28px 45px rgba(51,31,44,.22); animation:spin 15s linear infinite; }
     .record::before { content:"songs for you"; font-size:.83rem; color:#613247; text-align:center; display:grid; place-items:center; width:35%; aspect-ratio:1; border-radius:50%; background:#f5bac9; position:absolute; inset:32.5%; letter-spacing:.04em; }
     .record::after { content:""; position:absolute; inset:calc(50% - 5px); width:10px; height:10px; border-radius:50%; background:#fff4e9; }
@@ -178,7 +190,9 @@
     .spotify-placeholder small { font-size:1rem; }
     .spotify-placeholder strong { display:block; color:var(--rose-dark); margin-bottom:6px; }
     .playlist-embed { display:block; width:100%; height:152px; border:0; border-radius:14px; box-shadow:0 10px 24px rgba(83,42,62,.14); }
-    .music-title { white-space:nowrap; font-size:clamp(2rem,4.2vw,3.85rem); }
+    .music-title { white-space:normal; font-size:clamp(2rem,4.2vw,3.85rem); margin:0; text-align:center; }
+    .music-copy { width:100%; display:flex; flex-direction:column; align-items:center; gap:18px; }
+    .playlist-embed { height:352px; max-width:660px; }
 
     .album { padding:clamp(23px,4vw,39px); }
     .album-head { display:flex; gap:18px; align-items:end; justify-content:space-between; text-align:left; margin-bottom:22px; }
@@ -192,7 +206,10 @@
     .photo:hover::before { opacity:.4; }
     .photo img { width:100%; height:100%; object-fit:cover; display:block; }
     .photo span { position:absolute; bottom:10px; left:12px; right:12px; z-index:1; text-align:left; font-size:1.04rem; text-shadow:0 1px 6px #513040; }
-    .pinterest-scene .content { width:min(100%,920px); }.pinterest-board { min-height:300px; display:flex; justify-content:center; align-items:flex-start; padding:7px; }
+    .pinterest-scene .content { width:min(100%,920px); }.pinterest-board { min-height:300px; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:7px; width:100%; overflow:visible; }
+    .pinterest-board [data-pin-do="embedBoard"] { display:block; min-width:240px; }
+    .pinterest-fallback { margin:10px 0 0; color:var(--muted); font-size:.9rem; }
+    .pinterest-fallback a { color:var(--rose-dark); font-weight:600; }
 
     .timeline { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; text-align:left; }
     .memory { border:1px solid rgba(255,255,255,.9); background:rgba(255,255,255,.62); padding:25px; border-radius:20px; box-shadow:0 12px 25px rgba(91,46,68,.08); }
@@ -236,9 +253,10 @@
   <div id="particles" aria-hidden="true"></div>
   <div class="music-dock">
     <button class="cassette-toggle" id="cassetteToggle" aria-pressed="false" aria-label="Play background music">
-      <span class="cassette-label" aria-hidden="true"></span><span class="cassette-window" aria-hidden="true"><span class="cassette-reel"></span><span class="cassette-reel"></span></span>
+      <span class="cassette-label" aria-hidden="true">AMINA MIX</span><span class="cassette-screws" aria-hidden="true"></span><span class="cassette-window" aria-hidden="true"><span class="cassette-reel"></span><span class="cassette-reel"></span></span>
     </button>
-    <audio id="backgroundMusic" autoplay loop preload="auto"><source src="music.mp3" type="audio/mpeg"></audio>
+    <button class="music-control" id="musicControl" type="button" aria-label="Pause music" aria-pressed="true"><span class="music-control-icon" aria-hidden="true">Ⅱ</span><span class="music-control-text">Pause</span></button>
+    <audio id="backgroundMusic" loop preload="auto"><source src="music.mp3" type="audio/mpeg"></audio>
   </div>
   <div class="cat-chase" aria-hidden="true">
     <div class="yarn-ball"></div>
@@ -299,9 +317,8 @@
 
     <section class="scene" data-title="Our soundtrack" aria-labelledby="musicTitle" aria-hidden="true">
       <div class="content main-card music-layout">
-        <div class="record-wrap" aria-hidden="true"><div class="record"></div></div>
         <div class="music-copy">
-          <h2 class="music-title" id="musicTitle">Songs that remind me of <span class="accent">you</span></h2>
+          <h2 class="music-title" id="musicTitle">Songs that remind me of you</h2>
           <iframe class="playlist-embed" title="Songs that remind me of you" src="https://open.spotify.com/embed/playlist/4B7oDlbftNYBwWunfcWEd9?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
         </div>
       </div>
@@ -312,7 +329,9 @@
         <h2 id="pinterestTitle">reminded of <span class="accent">you, of us</span></h2>
         <div class="pinterest-board" aria-label="Pinterest board">
           <a data-pin-do="embedBoard" data-pin-board-width="560" data-pin-scale-height="430" data-pin-scale-width="110" href="https://uk.pinterest.com/3rennn_/a/"></a>
+          <p class="pinterest-fallback">If the board does not load, <a href="https://uk.pinterest.com/3rennn_/a/" target="_blank" rel="noopener noreferrer">open the Pinterest board</a>.</p>
         </div>
+        <div class="button-row"><button class="button secondary" id="replayStory" type="button">↻ Replay story</button></div>
       </div>
     </section>
 
@@ -382,6 +401,8 @@ e0YxZWs+SU17ZIsI98L3kxV+i0uyeJ5zo3msi6KLqsadi6iLlYOPi4+LkqOXoIu5i7Rci0yLb35UfGqF
     const progress = document.querySelector('#progressFill');
     const storyNext = document.querySelector('#storyNext');
     const cassetteToggle = document.querySelector('#cassetteToggle');
+    const musicControl = document.querySelector('#musicControl');
+    const replayStory = document.querySelector('#replayStory');
     const backgroundMusic = document.querySelector('#backgroundMusic');
     let current = 0, touchStart = null, gateOpen = false, letterOpened = false, wishTaps = 0;
     const wishGate = document.querySelector('[data-wish-gate]');
@@ -396,8 +417,18 @@ e0YxZWs+SU17ZIsI98L3kxV+i0uyeJ5zo3msi6KLqsadi6iLlYOPi4+LkqOXoIu5i7Rci0yLb35UfGqF
       try { await backgroundMusic.play(); cassetteToggle.setAttribute('aria-pressed','true'); cassetteToggle.setAttribute('aria-label','Pause background music'); }
       catch (_) { /* Playback remains available through the cassette button. */ }
     }
-    backgroundMusic.addEventListener('play',()=>{ cassetteToggle.setAttribute('aria-pressed','true'); cassetteToggle.setAttribute('aria-label','Pause background music'); });
-    backgroundMusic.addEventListener('pause',()=>{ cassetteToggle.setAttribute('aria-pressed','false'); cassetteToggle.setAttribute('aria-label','Play background music'); });
+    function syncMusicControls() {
+      const playing = !backgroundMusic.paused;
+      cassetteToggle.setAttribute('aria-pressed',String(playing));
+      cassetteToggle.setAttribute('aria-label',playing?'Pause background music':'Play background music');
+      musicControl.setAttribute('aria-pressed',String(playing));
+      musicControl.setAttribute('aria-label',playing?'Pause music':'Play music');
+      musicControl.querySelector('.music-control-icon').textContent = playing ? 'Ⅱ' : '▶';
+      musicControl.querySelector('.music-control-text').textContent = playing ? 'Pause' : 'Play';
+    }
+    backgroundMusic.addEventListener('play',syncMusicControls);
+    backgroundMusic.addEventListener('pause',syncMusicControls);
+    musicControl.addEventListener('click',()=>{ if(backgroundMusic.paused) playBackgroundMusic(); else backgroundMusic.pause(); });
     playBackgroundMusic();
     function showScene(index) {
       const target = Math.max(0, Math.min(index, scenes.length - 1));
@@ -409,6 +440,10 @@ e0YxZWs+SU17ZIsI98L3kxV+i0uyeJ5zo3msi6KLqsadi6iLlYOPi4+LkqOXoIu5i7Rci0yLb35UfGqF
       setTimeout(()=>old.classList.remove('leaving'),720);
       current = target;
       const active = scenes[current]; active.classList.add('active'); active.setAttribute('aria-hidden','false');
+      if (active.classList.contains('pinterest-scene')) {
+        const pinAnchor = active.querySelector('[data-pin-do="embedBoard"]');
+        if (pinAnchor && window.PinUtils && typeof window.PinUtils.build === 'function') window.PinUtils.build();
+      }
       progress.style.width = ((current+1) / scenes.length * 100) + '%';
       updateStoryArrow();
       active.querySelector('h1,h2')?.focus?.({preventScroll:true});
@@ -437,9 +472,23 @@ e0YxZWs+SU17ZIsI98L3kxV+i0uyeJ5zo3msi6KLqsadi6iLlYOPi4+LkqOXoIu5i7Rci0yLb35UfGqF
       setTimeout(()=>letterPaper.focus({preventScroll:true}),850);
     });
     storyNext.addEventListener('click',()=>showScene(current+1));
+    replayStory.addEventListener('click',()=>{
+      current = 0; gateOpen = false; letterOpened = false; wishTaps = 0;
+      scenes.forEach((scene,index)=>{ scene.classList.remove('active','leaving'); scene.setAttribute('aria-hidden',String(index!==0)); });
+      scenes[0].classList.add('active');
+      progress.style.width = (100 / scenes.length) + '%';
+      wishCake.classList.remove('blown');
+      wishInstruction.textContent = 'Tap the cake 8 times to blow out the candles.';
+      enterStory.hidden = true;
+      openLetter.disabled = false;
+      openLetter.setAttribute('aria-expanded','false');
+      letterPaper.hidden = true;
+      letterReveal.classList.remove('opening','open');
+      updateStoryArrow();
+    });
     cassetteToggle.addEventListener('click',()=>{
       if (backgroundMusic.paused) playBackgroundMusic();
-      else { backgroundMusic.pause(); cassetteToggle.setAttribute('aria-pressed','false'); cassetteToggle.setAttribute('aria-label','Play background music'); }
+      else backgroundMusic.pause();
     });
     document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>showScene(current+1)));
     document.addEventListener('keydown',e=>{ if (document.querySelector('dialog[open]')) return; if(current===0 && !gateOpen && (e.key==='Enter'||e.key===' ')){e.preventDefault();blowCandle();return;} if(e.key==='ArrowRight') showScene(current+1); if(e.key==='ArrowLeft') showScene(current-1); });
