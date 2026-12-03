@@ -254,7 +254,7 @@
   <div id="particles" aria-hidden="true"></div>
   <div class="music-dock">
     <button class="cassette-toggle" id="cassetteToggle" aria-pressed="false" aria-label="Play background music">
-      <span class="cassette-label" aria-hidden="true">AMINA MIX</span><span class="cassette-screws" aria-hidden="true"></span><span class="cassette-window" aria-hidden="true"><span class="cassette-reel"></span><span class="cassette-reel"></span></span>
+      <span class="cassette-label" aria-hidden="true">Don't look back</span><span class="cassette-screws" aria-hidden="true"></span><span class="cassette-window" aria-hidden="true"><span class="cassette-reel"></span><span class="cassette-reel"></span></span>
     </button>
     <button class="music-control" id="musicControl" type="button" aria-label="Pause music" aria-pressed="true"><span class="music-control-icon" aria-hidden="true">Ⅱ</span><span class="music-control-text">Pause</span></button>
     <audio id="backgroundMusic" loop preload="auto"><source src="music.mp3" type="audio/mpeg"></audio>
@@ -262,16 +262,38 @@
   <div class="cat-chase" aria-hidden="true">
     <div class="yarn-ball"></div>
     <div class="ginger-cat">
-      <svg class="cat-illustration" viewBox="0 0 250 130" role="img" aria-label="A simple ginger and white cat running after a ball of yarn">
-        <g class="tail"><path d="M81 75C45 81 21 64 28 39c5-17 26-16 29-3 2 10-11 15-14 5" fill="none" stroke="#f2ad5a" stroke-width="15" stroke-linecap="round"/><path d="M30 35c4-8 15-8 20-2" fill="none" stroke="#fff9ef" stroke-width="8" stroke-linecap="round"/></g>
-        <ellipse cx="116" cy="70" rx="58" ry="30" fill="#f2ad5a" stroke="#5d3b35" stroke-width="3"/><ellipse cx="136" cy="75" rx="27" ry="22" fill="#fff9ef"/>
-        <g class="leg-a"><rect x="75" y="82" width="16" height="31" rx="8" fill="#f2ad5a" stroke="#5d3b35" stroke-width="3"/><ellipse cx="84" cy="112" rx="12" ry="6" fill="#fff9ef"/></g>
-        <g class="leg-b"><rect x="103" y="84" width="16" height="29" rx="8" fill="#f2ad5a" stroke="#5d3b35" stroke-width="3"/><ellipse cx="111" cy="112" rx="12" ry="6" fill="#fff9ef"/></g>
-        <g class="leg-c"><rect x="145" y="82" width="16" height="31" rx="8" fill="#f2ad5a" stroke="#5d3b35" stroke-width="3"/><ellipse cx="153" cy="112" rx="12" ry="6" fill="#fff9ef"/></g>
-        <g class="leg-d"><rect x="169" y="81" width="16" height="32" rx="8" fill="#f2ad5a" stroke="#5d3b35" stroke-width="3"/><ellipse cx="178" cy="112" rx="12" ry="6" fill="#fff9ef"/></g>
-        <circle cx="181" cy="47" r="31" fill="#f2ad5a" stroke="#5d3b35" stroke-width="3"/><path d="M158 29Q160 16 169 16Q176 17 178 30M188 30Q192 17 201 16Q209 18 210 30" fill="#f2ad5a" stroke="#5d3b35" stroke-width="3" stroke-linejoin="round"/><path d="M164 22q5-4 9 1m23 0q5-5 10-1" fill="none" stroke="#db7771" stroke-width="2.5" stroke-linecap="round"/>
-        <ellipse cx="181" cy="55" rx="18" ry="13" fill="#fff9ef"/><circle cx="171" cy="42" r="5.2" fill="#fff" stroke="#5d3b35" stroke-width="1.8"/><circle cx="172.5" cy="42.5" r="2.5" fill="#3c2d31"/><circle cx="173.3" cy="40.8" r=".85" fill="#fff"/><circle cx="191" cy="42" r="5.2" fill="#fff" stroke="#5d3b35" stroke-width="1.8"/><circle cx="192.5" cy="42.5" r="2.5" fill="#3c2d31"/><circle cx="193.3" cy="40.8" r=".85" fill="#fff"/><path d="m177 53 4 3 4-3" fill="#d86470" stroke="#5d3b35" stroke-width="1.5"/><path d="M181 56q-3 5-7 4m7-4q3 5 7 4" fill="none" stroke="#5d3b35" stroke-width="1.4" stroke-linecap="round"/>
-        <g fill="none" stroke="#6d4c47" stroke-width="1.2" stroke-linecap="round"><path d="M180 57 154 49M180 60 152 60M180 63 154 72M182 57l27-8M182 60h30M182 63l27 9"/></g>
+      <svg class="cat-illustration" viewBox="0 0 280 150" role="img" aria-label="A detailed orange tabby cat running after a ball of yarn">
+        <defs>
+          <linearGradient id="gingerFur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc879"/><stop offset=".48" stop-color="#e9953f"/><stop offset="1" stop-color="#bd682d"/></linearGradient>
+          <linearGradient id="creamFur" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff9e9"/><stop offset="1" stop-color="#ead8bd"/></linearGradient>
+          <linearGradient id="innerEar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e98d91"/><stop offset="1" stop-color="#b95c62"/></linearGradient>
+        </defs>
+        <g class="tail">
+          <path d="M82 91C49 104 25 92 27 65C28 48 40 37 53 43C64 48 59 63 49 62" fill="none" stroke="#b96c32" stroke-width="22" stroke-linecap="round"/>
+          <path d="M82 91C49 104 25 92 27 65C28 48 40 37 53 43" fill="none" stroke="url(#gingerFur)" stroke-width="17" stroke-linecap="round"/>
+          <path d="M31 59q8-8 16-3M35 81q8-7 17-4" fill="none" stroke="#a85d2e" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <path d="M58 83C63 56 93 48 129 54C158 58 177 75 179 97C181 117 157 129 116 127C78 126 51 111 58 83Z" fill="url(#gingerFur)" stroke="#9d592f" stroke-width="2"/>
+        <path d="M104 104C121 96 150 98 167 112C157 126 133 132 108 125C96 121 94 112 104 104Z" fill="url(#creamFur)"/>
+        <path d="M81 61q12 10 7 29M108 54q12 12 7 29M137 58q12 11 8 26M161 71q9 9 5 20" fill="none" stroke="#b96931" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+        <g class="leg-a"><path d="M78 105C75 116 67 126 66 137Q66 144 77 143L94 141Q99 139 94 132L91 111Z" fill="url(#gingerFur)" stroke="#9d592f" stroke-width="1.8"/><path d="M67 137q8-5 15 1q5-5 11-2" fill="none" stroke="#f8e7cf" stroke-width="5" stroke-linecap="round"/></g>
+        <g class="leg-b"><path d="M105 111C105 123 101 131 101 139Q102 145 113 143L128 141Q133 139 127 132L123 111Z" fill="url(#gingerFur)" stroke="#9d592f" stroke-width="1.8"/><path d="M102 138q8-5 14 1q5-5 10-2" fill="none" stroke="#f8e7cf" stroke-width="5" stroke-linecap="round"/></g>
+        <g class="leg-c"><path d="M148 105C151 117 151 127 154 138Q156 144 166 141L180 137Q185 134 177 129L169 105Z" fill="url(#gingerFur)" stroke="#9d592f" stroke-width="1.8"/><path d="M155 137q8-6 14 0q5-6 10-4" fill="none" stroke="#f8e7cf" stroke-width="5" stroke-linecap="round"/></g>
+        <g class="leg-d"><path d="M171 99C178 110 182 120 188 130Q192 136 201 130L212 121Q216 117 207 114L190 95Z" fill="url(#gingerFur)" stroke="#9d592f" stroke-width="1.8"/><path d="M190 128q7-7 14-3q4-6 9-7" fill="none" stroke="#f8e7cf" stroke-width="5" stroke-linecap="round"/></g>
+        <path d="M158 63C174 49 193 45 207 55C219 63 220 81 210 94C201 107 182 108 167 98C154 89 149 74 158 63Z" fill="url(#gingerFur)" stroke="#9d592f" stroke-width="2"/>
+        <path d="M161 65Q154 42 164 29Q170 22 178 35L187 52Z" fill="url(#gingerFur)" stroke="#9d592f" stroke-width="2"/>
+        <path d="M194 53Q204 26 217 31Q227 36 218 65Z" fill="url(#gingerFur)" stroke="#9d592f" stroke-width="2"/>
+        <path d="M164 45Q165 34 170 38L177 52Z" fill="url(#innerEar)"/><path d="M204 52Q212 37 218 39Q220 45 213 58Z" fill="url(#innerEar)"/>
+        <path d="M177 51q8 8 14 2M190 47q7 6 13 1" fill="none" stroke="#b96730" stroke-width="4" stroke-linecap="round"/>
+        <path d="M164 68C174 59 184 61 190 70C195 78 188 89 177 89C166 88 159 78 164 68Z" fill="#fff7e8"/>
+        <path d="M193 68C201 59 212 64 214 74C215 83 207 90 198 88C189 85 187 76 193 68Z" fill="#fff7e8"/>
+        <g fill="#a8c66d" stroke="#f7edcf" stroke-width="2"><ellipse cx="177" cy="69" rx="5" ry="7"/><ellipse cx="203" cy="69" rx="5" ry="7"/></g>
+        <g fill="#34282a"><ellipse cx="178" cy="69" rx="2" ry="5"/><ellipse cx="204" cy="69" rx="2" ry="5"/></g>
+        <g fill="#fff"><circle cx="179" cy="67" r="1.4"/><circle cx="205" cy="67" r="1.4"/></g>
+        <path d="M184 83q6-6 11 0q-5 7-11 0Z" fill="#d87878" stroke="#9c5551" stroke-width="1"/>
+        <path d="M189 88q-5 8-12 3m12-3q5 8 12 3" fill="none" stroke="#754b42" stroke-width="1.5" stroke-linecap="round"/>
+        <g fill="none" stroke="#81584a" stroke-width="1.2" stroke-linecap="round"><path d="M181 87l-20-3m21 7-22 4m43-8 18-4m-18 8 20 3"/></g>
+        <path d="M165 61q8 4 13 0M194 58q8 5 14 0" fill="none" stroke="#a85d2e" stroke-width="3" stroke-linecap="round"/>
       </svg>
     </div>
   </div>
@@ -319,7 +341,7 @@
     <section class="scene" data-title="Our soundtrack" aria-labelledby="musicTitle" aria-hidden="true">
       <div class="content main-card music-layout">
         <div class="music-copy">
-          <h2 class="music-title" id="musicTitle">Songs that remind me of you</h2>
+          <h2 class="music-title" id="musicTitle">Songs that remind<br>me of <span class="accent">you</span></h2>
           <iframe class="playlist-embed" title="Songs that remind me of you" src="https://open.spotify.com/embed/playlist/4B7oDlbftNYBwWunfcWEd9?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
         </div>
       </div>
@@ -451,7 +473,6 @@ e0YxZWs+SU17ZIsI98L3kxV+i0uyeJ5zo3msi6KLqsadi6iLlYOPi4+LkqOXoIu5i7Rci0yLb35UfGqF
     }
     function blowCandle() {
       if (gateOpen) return;
-      playBackgroundMusic();
       wishTaps = Math.min(wishTaps + 1, 8);
       wishInstruction.textContent = `${wishTaps} of 8 taps to blow out the candles.`;
       wishCake.animate([{transform:'scale(1)'},{transform:'scale(.95) rotate(-1deg)'},{transform:'scale(1)'}], {duration:180, easing:'ease-out'});
