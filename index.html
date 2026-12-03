@@ -42,27 +42,23 @@
     .cat-illustration .tail { transform-box:fill-box; transform-origin:100% 76%; animation:cat-tail-swing .72s ease-in-out infinite alternate; }.cat-illustration .leg-a,.cat-illustration .leg-c { transform-box:fill-box; transform-origin:50% 0; animation:cat-leg-a .38s ease-in-out infinite; }.cat-illustration .leg-b,.cat-illustration .leg-d { transform-box:fill-box; transform-origin:50% 0; animation:cat-leg-b .38s ease-in-out infinite; }
     .cat-illustration .pupil { animation:cat-blink 5s step-end infinite; transform-box:fill-box; transform-origin:center; }
     @keyframes cat-svg-bob { 0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)} } @keyframes cat-tail-swing { from{transform:rotate(-8deg)}to{transform:rotate(10deg)} } @keyframes cat-leg-a { 0%,100%{transform:rotate(16deg)}50%{transform:rotate(-18deg)} } @keyframes cat-leg-b { 0%,100%{transform:rotate(-18deg)}50%{transform:rotate(16deg)} } @keyframes cat-blink { 0%,92%,100%{transform:scaleY(1)}94%,98%{transform:scaleY(.08)} }
-    .music-dock { position:fixed; z-index:10; top:18px; left:18px; display:flex; align-items:center; gap:9px; }
-    
-    @media(max-width:480px) { .music-dock { top:10px; left:10px; gap:0; }.cassette-toggle { width:62px; height:42px; border-width:1.5px; border-radius:6px; }.cassette-toggle::before { inset:3px; }.cassette-screws::before,.cassette-screws::after { width:3px; height:3px; top:4px; }.cassette-screws::before { left:4px; }.cassette-screws::after { right:4px; }.cassette-window { left:10px; right:10px; bottom:5px; height:18px; border-width:1.5px; }.cassette-reel { width:12px; height:12px; border-width:2px; }.cassette-reel::after { width:4px; height:4px; margin:2px; }.cassette-hub { width:12px; height:3px; bottom:2px; } }
-    @media(max-width:360px) { .cassette-toggle { width:54px; height:37px; } .cassette-window { left:8px; right:8px; height:16px; } .cassette-reel { width:10px; height:10px; } }
-    .cassette-toggle { position:relative; width:116px; height:76px; padding:0; border:2px solid #583747; border-radius:9px; cursor:pointer; overflow:hidden; background:linear-gradient(145deg,#f9d9df 0%,#e8a6b8 48%,#c87591 100%); box-shadow:0 8px 18px rgba(76,37,55,.2),inset 0 2px 3px rgba(255,255,255,.8),inset 0 -4px 7px rgba(95,44,65,.2); transition:transform .2s ease; }
-    .cassette-toggle::before { content:""; position:absolute; inset:4px; border:1px solid rgba(93,53,67,.38); border-radius:5px; pointer-events:none; }
-    .cassette-toggle::after { content:""; }
-    .cassette-toggle:hover { transform:translateY(-2px) rotate(-2deg); }.cassette-toggle:focus-visible { outline:3px solid #7355a4; outline-offset:4px; }
-    .cassette-screws { position:absolute; inset:0; pointer-events:none; }
-    .cassette-screws::before,.cassette-screws::after { content:""; position:absolute; top:5px; width:4px; height:4px; border-radius:50%; background:#855268; box-shadow:inset 0 1px 1px rgba(255,255,255,.7); }
-    .cassette-screws::before { left:5px; }.cassette-screws::after { right:5px; }
-    .cassette-window { position:absolute; left:18px; right:18px; bottom:8px; height:27px; border:2px solid rgba(79,45,56,.85); border-radius:5px; background:linear-gradient(#392633,#684455); display:flex; justify-content:space-around; align-items:center; box-shadow:inset 0 2px 4px rgba(0,0,0,.4),0 1px rgba(255,255,255,.5); }
-    .cassette-window::after { content:""; position:absolute; left:50%; bottom:2px; width:23px; height:5px; transform:translateX(-50%); border-radius:2px; background:#d9a3b2; opacity:.8; }
-    .cassette-hub { position:absolute; left:50%; bottom:3px; width:17px; height:4px; transform:translateX(-50%); border-radius:2px; background:linear-gradient(#f9e9df,#c78c9d); box-shadow:0 1px 2px rgba(65,35,48,.35); }
-    .cassette-reel { width:17px; height:17px; border:3px dotted #fae8dc; border-radius:50%; background:conic-gradient(#f9d2c7 0 18deg,#805064 18deg 68deg,#f9d2c7 68deg 90deg,#805064 90deg 140deg,#f9d2c7 140deg 162deg,#805064 162deg 212deg,#f9d2c7 212deg 234deg,#805064 234deg 284deg,#f9d2c7 284deg 306deg,#805064 306deg); animation:cassette-spin 1.6s linear infinite; }
-    .cassette-toggle[aria-pressed="false"] .cassette-reel { animation-play-state:paused; }
-    .cassette-reel:last-child { animation-direction:reverse; }.cassette-reel::after { content:""; display:block; width:5px; height:5px; margin:3px; border-radius:50%; background:#f7e2d5; }
-    @keyframes cassette-spin { to { transform:rotate(360deg); } }
-    .spotify-panel { position:absolute; top:79px; left:0; width:min(330px,calc(100vw - 36px)); padding:11px; border:1px solid rgba(255,255,255,.85); border-radius:16px; background:rgba(255,250,247,.88); box-shadow:0 16px 42px rgba(73,37,56,.23); backdrop-filter:blur(17px); }
+    .music-dock { position:fixed; z-index:10; top:16px; left:50%; transform:translateX(-50%); display:flex; align-items:center; justify-content:center; }
+    .tape-player { position:relative; width:154px; height:96px; border:2px solid #684653; border-radius:13px; padding:9px 11px; background:linear-gradient(145deg,#fff0e9 0%,#e9b9c4 42%,#c9859e 100%); box-shadow:0 9px 22px rgba(76,37,55,.22),inset 0 2px 4px rgba(255,255,255,.85),inset 0 -5px 9px rgba(95,44,65,.18); }
+    .tape-player::before { content:""; position:absolute; inset:5px; border:1px solid rgba(93,53,67,.35); border-radius:8px; pointer-events:none; }
+    .player-brand { position:relative; z-index:1; color:#704657; font:800 8px/1 Arial,sans-serif; letter-spacing:2px; text-align:center; margin:0 0 6px; }
+    .player-display { position:relative; height:39px; border:2px solid #704b5a; border-radius:6px; background:linear-gradient(135deg,#47323f,#725064); box-shadow:inset 0 2px 5px rgba(0,0,0,.45),0 1px rgba(255,255,255,.6); display:flex; align-items:center; justify-content:space-evenly; overflow:hidden; }
+    .player-reel { width:20px; height:20px; border:3px dotted #f8dce0; border-radius:50%; background:conic-gradient(#f9d2c7 0 18deg,#a56b83 18deg 68deg,#f9d2c7 68deg 90deg,#a56b83 90deg 140deg,#f9d2c7 140deg 162deg,#a56b83 162deg 212deg,#f9d2c7 212deg 234deg,#a56b83 234deg 284deg,#f9d2c7 284deg 306deg,#a56b83 306deg); animation:player-reel-spin 1.6s linear infinite; }
+    .player-reel:last-child { animation-direction:reverse; }
+    .player-reel::after { content:""; display:block; width:6px; height:6px; margin:4px; border-radius:50%; background:#f8e5df; }
+    .player-tape-line { position:absolute; left:50%; bottom:4px; width:30px; height:4px; transform:translateX(-50%); border-radius:3px; background:#e7b7c4; opacity:.9; }
+    .player-controls { display:flex; justify-content:center; gap:7px; margin-top:7px; }
+    .player-control { width:19px; height:7px; border:1px solid #795064; border-radius:3px; background:linear-gradient(#fff0e9,#d18da5); box-shadow:0 1px 2px rgba(66,35,50,.28); }
+    .player-control:nth-child(2) { width:25px; background:linear-gradient(#f9e8df,#bb7891); }
+    @keyframes player-reel-spin { to { transform:rotate(360deg); } }
+    .spotify-panel { position:absolute; top:108px; left:50%; transform:translateX(-50%); width:min(330px,calc(100vw - 28px)); padding:11px; border:1px solid rgba(255,255,255,.85); border-radius:16px; background:rgba(255,250,247,.88); box-shadow:0 16px 42px rgba(73,37,56,.23); backdrop-filter:blur(17px); }
     .spotify-panel[hidden] { display:none; }.spotify-panel iframe { display:block; width:100%; height:152px; border:0; border-radius:10px; }.spotify-close { position:absolute; z-index:1; right:17px; top:17px; width:28px; height:28px; border:0; border-radius:50%; background:rgba(255,255,255,.87); color:var(--ink); font-size:1.2rem; cursor:pointer; }
-
+    @media(max-width:480px) { .music-dock { top:8px; }.tape-player { width:112px; height:70px; padding:6px 8px; border-radius:10px; }.tape-player::before { inset:4px; border-radius:6px; }.player-brand { font-size:6px; letter-spacing:1.5px; margin-bottom:4px; }.player-display { height:28px; border-width:1.5px; }.player-reel { width:14px; height:14px; border-width:2px; }.player-reel::after { width:4px; height:4px; margin:3px; }.player-tape-line { bottom:3px; width:22px; height:3px; }.player-controls { gap:5px; margin-top:5px; }.player-control { width:14px; height:5px; }.player-control:nth-child(2) { width:18px; }.spotify-panel { top:79px; } }
+    @media(max-width:360px) { .tape-player { width:98px; height:62px; padding:5px 7px; }.player-brand { margin-bottom:3px; }.player-display { height:25px; }.player-reel { width:12px; height:12px; }.player-controls { margin-top:4px; } }
     .scene { position:fixed; inset:0; z-index:2; display:grid; place-items:center; padding:90px 6vw 104px; opacity:0; visibility:hidden; transform:translateX(36px) scale(.985); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1), visibility .7s; overflow-y:auto; }
     .scene.active { opacity:1; visibility:visible; transform:none; }
     .scene.leaving { transform:translateX(-36px) scale(.985); }
@@ -293,10 +289,13 @@
 <body>
   <div id="particles" aria-hidden="true"></div>
   <div class="music-dock">
-    <div class="cassette-toggle" aria-hidden="true">
-      <span class="cassette-screws"></span>
-      <span class="cassette-window"><span class="cassette-reel"></span><span class="cassette-reel"></span></span>
-      <span class="cassette-hub"></span>
+    <div class="tape-player" aria-label="Decorative retro tape player">
+      <div class="player-brand">STEREO • PLAY</div>
+      <div class="player-display" aria-hidden="true">
+        <span class="player-reel"></span><span class="player-reel"></span>
+        <span class="player-tape-line"></span>
+      </div>
+      <div class="player-controls" aria-hidden="true"><span class="player-control"></span><span class="player-control"></span><span class="player-control"></span></div>
     </div>
     <audio id="backgroundMusic" autoplay loop preload="auto" playsinline><source src="music.mp3" type="audio/mpeg"></audio>
   </div>
