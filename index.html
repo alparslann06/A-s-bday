@@ -43,22 +43,19 @@
     .cat-illustration .pupil { animation:cat-blink 5s step-end infinite; transform-box:fill-box; transform-origin:center; }
     @keyframes cat-svg-bob { 0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)} } @keyframes cat-tail-swing { from{transform:rotate(-8deg)}to{transform:rotate(10deg)} } @keyframes cat-leg-a { 0%,100%{transform:rotate(16deg)}50%{transform:rotate(-18deg)} } @keyframes cat-leg-b { 0%,100%{transform:rotate(-18deg)}50%{transform:rotate(16deg)} } @keyframes cat-blink { 0%,92%,100%{transform:scaleY(1)}94%,98%{transform:scaleY(.08)} }
     .music-dock { position:fixed; z-index:10; top:18px; left:18px; display:flex; align-items:center; gap:9px; }
-    .music-control { min-height:39px; display:flex; align-items:center; gap:7px; padding:0 12px; border:1px solid rgba(93,53,67,.35); border-radius:999px; background:rgba(255,250,247,.92); color:#704254; box-shadow:0 6px 15px rgba(76,37,55,.15); cursor:pointer; font-size:.83rem; }
-    .music-control:hover { background:#fff; transform:translateY(-1px); }
-    .music-control-icon { font-size:1rem; font-weight:700; }
-    .music-control-text { white-space:nowrap; }
-    @media(max-width:480px) { .music-dock { top:12px; left:12px; gap:6px; }.cassette-toggle { width:96px; height:66px; }.music-control { padding:0 9px; font-size:.75rem; } }
+    
+    @media(max-width:480px) { .music-dock { top:10px; left:10px; gap:0; }.cassette-toggle { width:62px; height:42px; border-width:1.5px; border-radius:6px; }.cassette-toggle::before { inset:3px; }.cassette-screws::before,.cassette-screws::after { width:3px; height:3px; top:4px; }.cassette-screws::before { left:4px; }.cassette-screws::after { right:4px; }.cassette-window { left:10px; right:10px; bottom:5px; height:18px; border-width:1.5px; }.cassette-reel { width:12px; height:12px; border-width:2px; }.cassette-reel::after { width:4px; height:4px; margin:2px; }.cassette-hub { width:12px; height:3px; bottom:2px; } }
+    @media(max-width:360px) { .cassette-toggle { width:54px; height:37px; } .cassette-window { left:8px; right:8px; height:16px; } .cassette-reel { width:10px; height:10px; } }
     .cassette-toggle { position:relative; width:116px; height:76px; padding:0; border:2px solid #583747; border-radius:9px; cursor:pointer; overflow:hidden; background:linear-gradient(145deg,#f9d9df 0%,#e8a6b8 48%,#c87591 100%); box-shadow:0 8px 18px rgba(76,37,55,.2),inset 0 2px 3px rgba(255,255,255,.8),inset 0 -4px 7px rgba(95,44,65,.2); transition:transform .2s ease; }
     .cassette-toggle::before { content:""; position:absolute; inset:4px; border:1px solid rgba(93,53,67,.38); border-radius:5px; pointer-events:none; }
-    .cassette-toggle::after { content:"A • 90"; position:absolute; right:7px; top:5px; color:#7a4055; font-size:7px; font-weight:700; letter-spacing:.12em; }
+    .cassette-toggle::after { content:""; }
     .cassette-toggle:hover { transform:translateY(-2px) rotate(-2deg); }.cassette-toggle:focus-visible { outline:3px solid #7355a4; outline-offset:4px; }
-    .cassette-label { position:absolute; z-index:1; left:13px; right:13px; top:10px; height:31px; border:1px solid rgba(92,47,65,.5); border-radius:3px; background:linear-gradient(#fffaf0,#f2dfd0); color:#774153; font-size:.58rem; letter-spacing:.12em; text-transform:uppercase; display:grid; place-items:center; box-shadow:inset 0 1px 2px rgba(255,255,255,.9); }
-    .cassette-label::after { content:"STEREO • HIGH POSITION"; position:absolute; bottom:3px; font-size:5px; letter-spacing:.12em; opacity:.72; }
     .cassette-screws { position:absolute; inset:0; pointer-events:none; }
     .cassette-screws::before,.cassette-screws::after { content:""; position:absolute; top:5px; width:4px; height:4px; border-radius:50%; background:#855268; box-shadow:inset 0 1px 1px rgba(255,255,255,.7); }
     .cassette-screws::before { left:5px; }.cassette-screws::after { right:5px; }
     .cassette-window { position:absolute; left:18px; right:18px; bottom:8px; height:27px; border:2px solid rgba(79,45,56,.85); border-radius:5px; background:linear-gradient(#392633,#684455); display:flex; justify-content:space-around; align-items:center; box-shadow:inset 0 2px 4px rgba(0,0,0,.4),0 1px rgba(255,255,255,.5); }
     .cassette-window::after { content:""; position:absolute; left:50%; bottom:2px; width:23px; height:5px; transform:translateX(-50%); border-radius:2px; background:#d9a3b2; opacity:.8; }
+    .cassette-hub { position:absolute; left:50%; bottom:3px; width:17px; height:4px; transform:translateX(-50%); border-radius:2px; background:linear-gradient(#f9e9df,#c78c9d); box-shadow:0 1px 2px rgba(65,35,48,.35); }
     .cassette-reel { width:17px; height:17px; border:3px dotted #fae8dc; border-radius:50%; background:conic-gradient(#f9d2c7 0 18deg,#805064 18deg 68deg,#f9d2c7 68deg 90deg,#805064 90deg 140deg,#f9d2c7 140deg 162deg,#805064 162deg 212deg,#f9d2c7 212deg 234deg,#805064 234deg 284deg,#f9d2c7 284deg 306deg,#805064 306deg); animation:cassette-spin 1.6s linear infinite; }
     .cassette-toggle[aria-pressed="false"] .cassette-reel { animation-play-state:paused; }
     .cassette-reel:last-child { animation-direction:reverse; }.cassette-reel::after { content:""; display:block; width:5px; height:5px; margin:3px; border-radius:50%; background:#f7e2d5; }
@@ -253,64 +250,64 @@
 <body>
   <div id="particles" aria-hidden="true"></div>
   <div class="music-dock">
-    <button class="cassette-toggle" id="cassetteToggle" aria-pressed="false" aria-label="Play background music">
-      <span class="cassette-label" aria-hidden="true">Don't look back</span><span class="cassette-screws" aria-hidden="true"></span><span class="cassette-window" aria-hidden="true"><span class="cassette-reel"></span><span class="cassette-reel"></span></span>
-    </button>
-    <button class="music-control" id="musicControl" type="button" aria-label="Pause music" aria-pressed="true"><span class="music-control-icon" aria-hidden="true">Ⅱ</span><span class="music-control-text">Pause</span></button>
-    <audio id="backgroundMusic" loop preload="auto"><source src="music.mp3" type="audio/mpeg"></audio>
+    <div class="cassette-toggle" aria-hidden="true">
+      <span class="cassette-screws"></span>
+      <span class="cassette-window"><span class="cassette-reel"></span><span class="cassette-reel"></span></span>
+      <span class="cassette-hub"></span>
+    </div>
+    <audio id="backgroundMusic" autoplay loop preload="auto" playsinline><source src="music.mp3" type="audio/mpeg"></audio>
   </div>
   <div class="cat-chase" aria-hidden="true">
     <div class="yarn-ball"></div>
     <div class="ginger-cat">
-      <svg class="cat-illustration" viewBox="0 0 260 160" role="img" aria-label="A cute chibi orange-and-white tabby cat running">
+      <svg class="cat-illustration" viewBox="0 0 260 160" role="img" aria-label="A cute chibi orange-and-white cat running">
         <defs>
           <clipPath id="chibiHeadClip"><circle cx="174" cy="66" r="43"/></clipPath>
           <clipPath id="chibiBodyClip"><ellipse cx="111" cy="105" rx="48" ry="31"/></clipPath>
         </defs>
-        <!-- Curled, fluffy tail -->
-        <path class="tail" d="M78 105C43 111 26 91 35 68C41 52 58 52 65 65" fill="none" stroke="#e99a49" stroke-width="17" stroke-linecap="round"/>
-        <path d="M42 57C51 53 59 58 64 68" fill="none" stroke="#fff7e9" stroke-width="10" stroke-linecap="round"/>
-        <!-- Soft rounded body with flowing orange-and-cream tabby bands -->
-        <ellipse cx="111" cy="105" rx="48" ry="31" fill="#f5ad5d"/>
+        <!-- Solid warm-orange tail, kept behind the body -->
+        <path class="tail" d="M78 105C43 111 26 91 35 68C41 52 58 52 65 65" fill="none" stroke="#efa95e" stroke-width="18" stroke-linecap="round"/>
+        <!-- Rounded torso with soft, light orange and cream patches -->
+        <ellipse cx="111" cy="105" rx="48" ry="31" fill="#f2b66f"/>
         <g clip-path="url(#chibiBodyClip)">
-          <path d="M60 82Q82 95 73 130L91 139Q104 111 91 83Z" fill="#fff8eb"/>
-          <path d="M99 72Q119 95 105 134L124 138Q143 100 120 73Z" fill="#fff8eb"/>
-          <path d="M137 78Q154 101 139 130L157 126Q169 98 153 77Z" fill="#fff8eb"/>
-          <path d="M75 78Q89 91 84 104" fill="none" stroke="#dc853d" stroke-width="7" stroke-linecap="round"/>
-          <path d="M116 76Q130 91 124 105" fill="none" stroke="#dc853d" stroke-width="7" stroke-linecap="round"/>
+          <path d="M62 91Q79 79 94 91Q105 106 91 139L65 139Z" fill="#fffaf1"/>
+          <path d="M111 77Q130 82 135 105Q136 123 122 138L101 136Q116 108 111 77Z" fill="#fffaf1"/>
+          <path d="M145 84Q161 94 157 119L146 137L132 132Q146 108 145 84Z" fill="#fffaf1"/>
+          <path d="M86 78Q99 89 94 103" fill="none" stroke="#e9a45b" stroke-width="5" stroke-linecap="round"/>
+          <path d="M128 78Q139 91 134 102" fill="none" stroke="#e9a45b" stroke-width="5" stroke-linecap="round"/>
         </g>
-        <!-- Four short rounded running legs -->
-        <g class="leg-a"><path d="M77 119Q69 132 68 143Q69 150 83 149L94 147Q98 144 91 138L91 119Z" fill="#f4b66e"/><path d="M69 143Q79 139 91 145" fill="none" stroke="#fff8eb" stroke-width="7" stroke-linecap="round"/></g>
-        <g class="leg-b"><path d="M105 122Q99 135 102 145Q105 151 118 148L129 144Q132 141 124 136L121 119Z" fill="#fff8eb"/><path d="M103 142Q113 139 126 143" fill="none" stroke="#e99a49" stroke-width="5" stroke-linecap="round"/></g>
-        <g class="leg-c"><path d="M132 117Q140 130 142 143Q145 150 157 145L166 139Q169 135 159 131L151 114Z" fill="#f4b66e"/><path d="M144 142Q153 137 164 138" fill="none" stroke="#fff8eb" stroke-width="7" stroke-linecap="round"/></g>
-        <g class="leg-d"><path d="M153 107Q166 116 174 129Q180 136 189 128L195 120Q197 116 187 114L170 99Z" fill="#fff8eb"/><path d="M176 128Q183 120 193 119" fill="none" stroke="#e99a49" stroke-width="5" stroke-linecap="round"/></g>
-        <!-- Oversized round chibi head -->
-        <circle cx="174" cy="66" r="43" fill="#f4ae61" stroke="#d88a43" stroke-width="2"/>
+        <!-- Four legs, with clearly white paws on every foot -->
+        <g class="leg-a"><path d="M77 116Q68 130 68 143Q70 150 83 149L94 146Q98 143 91 137L91 116Z" fill="#efb36d"/><path d="M68 140Q78 137 93 143Q98 149 88 151L72 151Q65 148 68 140Z" fill="#fffaf1"/></g>
+        <g class="leg-b"><path d="M105 119Q99 133 102 144Q105 150 118 148L129 144Q132 141 124 135L121 117Z" fill="#f0b36c"/><path d="M101 141Q112 137 127 142Q133 148 123 151L107 151Q100 148 101 141Z" fill="#fffaf1"/></g>
+        <g class="leg-c"><path d="M132 115Q140 129 142 142Q145 149 157 145L166 139Q169 135 159 130L151 112Z" fill="#efb36d"/><path d="M141 140Q152 136 165 137Q171 143 162 149L147 151Q140 148 141 140Z" fill="#fffaf1"/></g>
+        <g class="leg-d"><path d="M153 105Q166 115 174 128Q180 135 189 127L195 119Q197 115 187 113L170 97Z" fill="#f0b36c"/><path d="M174 125Q184 118 194 118Q201 124 193 132L181 136Q173 134 174 125Z" fill="#fffaf1"/></g>
+        <!-- Ears sit behind the head and join its upper outer edge; rounded, not pointed -->
+        <path d="M137 49Q132 37 136 27Q139 20 147 27L162 42Z" fill="#efa95e" stroke="#d99550" stroke-width="1.5"/>
+        <path d="M143 38Q140 31 143 29Q147 29 153 40Z" fill="#e9a0a0"/>
+        <path d="M187 42L202 27Q210 21 214 29Q218 39 209 51Z" fill="#efa95e" stroke="#d99550" stroke-width="1.5"/>
+        <path d="M197 40L207 30Q211 29 211 34L204 44Z" fill="#e9a0a0"/>
+        <!-- Large round head: mostly white, with soft orange fur framing the sides and crown -->
+        <circle cx="174" cy="66" r="43" fill="#fffaf1" stroke="#e5b57f" stroke-width="2"/>
         <g clip-path="url(#chibiHeadClip)">
-          <path d="M126 43Q146 48 143 74Q141 91 129 101L117 91Q135 72 126 43Z" fill="#fff8eb"/>
-          <path d="M155 20Q171 43 158 62Q151 73 153 91L169 103Q179 79 174 59Q171 38 183 20Z" fill="#fff8eb"/>
-          <path d="M195 22Q183 43 198 58Q210 71 203 95L222 91Q232 61 212 43Z" fill="#fff8eb"/>
-          <path d="M145 25Q155 40 150 52M185 20Q194 37 189 49M215 42Q205 52 211 65" fill="none" stroke="#dc853d" stroke-width="7" stroke-linecap="round"/>
-          <path d="M160 14Q173 31 168 42" fill="none" stroke="#dc853d" stroke-width="6" stroke-linecap="round"/>
+          <path d="M127 25Q143 19 158 27Q169 35 165 48Q160 56 151 54Q141 49 137 63Q131 76 124 72Z" fill="#f0b36c"/>
+          <path d="M190 22Q211 22 222 42L224 69Q216 61 209 64Q201 66 202 80Q199 91 190 94Q195 76 187 65Q181 52 188 41Z" fill="#f0b36c"/>
+          <path d="M143 48Q151 53 150 66Q149 78 139 85L128 82Q141 68 143 48Z" fill="#fffaf1"/>
+          <path d="M201 48Q211 56 212 72Q211 83 203 89L194 84Q205 68 201 48Z" fill="#fffaf1"/>
+          <path d="M156 25Q166 36 164 45" fill="none" stroke="#e9a45b" stroke-width="4" stroke-linecap="round"/>
         </g>
-        <!-- Ears with warm pink centres -->
-        <path d="M139 42L136 8Q137 1 144 7L164 29Z" fill="#e99a49" stroke="#d88a43" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M143 28L142 13L155 29Z" fill="#e9a0a0"/>
-        <path d="M184 28L205 6Q212 1 214 10L210 43Z" fill="#e99a49" stroke="#d88a43" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M195 28L207 13L205 34Z" fill="#e9a0a0"/>
-        <!-- Round eyes, tiny nose and happy mouth -->
+        <!-- Eyes and small, simple chibi expression -->
         <ellipse cx="158" cy="66" rx="5.5" ry="8" fill="#654638"/>
         <ellipse cx="190" cy="66" rx="5.5" ry="8" fill="#654638"/>
         <circle cx="160" cy="63" r="2" fill="#fff"/>
         <circle cx="192" cy="63" r="2" fill="#fff"/>
-        <path d="M170 78Q174 74 178 78Q176 84 174 84Q171 83 170 78Z" fill="#d77e82"/>
-        <path d="M174 84Q169 91 163 86M174 84Q180 91 185 86" fill="none" stroke="#8b5b4a" stroke-width="1.8" stroke-linecap="round"/>
-        <!-- Whiskers -->
-        <g fill="none" stroke="#a87558" stroke-width="1.6" stroke-linecap="round">
-          <path d="M151 80L132 76M151 85L131 88M197 80L216 76M197 85L217 89"/>
+        <ellipse cx="174" cy="79" rx="4.5" ry="3.5" fill="#d77e82"/>
+        <path d="M174 82Q169 89 164 85M174 82Q179 89 184 85" fill="none" stroke="#8b6758" stroke-width="1.6" stroke-linecap="round"/>
+        <ellipse cx="145" cy="79" rx="9" ry="6" fill="#fffaf1"/>
+        <ellipse cx="203" cy="79" rx="9" ry="6" fill="#fffaf1"/>
+        <!-- Whiskers are deliberately drawn last so they remain the topmost facial layer -->
+        <g class="whiskers" fill="none" stroke="#98705d" stroke-width="1.6" stroke-linecap="round">
+          <path d="M151 78L130 73M151 83L129 84M151 88L132 94M197 78L218 73M197 83L219 84M197 88L216 94"/>
         </g>
-        <ellipse cx="145" cy="79" rx="9" ry="6" fill="#fff8eb" opacity=".95"/>
-        <ellipse cx="202" cy="79" rx="9" ry="6" fill="#fff8eb" opacity=".95"/>
       </svg>
     </div>
   </div>
@@ -440,8 +437,6 @@ e0YxZWs+SU17ZIsI98L3kxV+i0uyeJ5zo3msi6KLqsadi6iLlYOPi4+LkqOXoIu5i7Rci0yLb35UfGqF
     const scenes = [...document.querySelectorAll('.scene')];
     const progress = document.querySelector('#progressFill');
     const storyNext = document.querySelector('#storyNext');
-    const cassetteToggle = document.querySelector('#cassetteToggle');
-    const musicControl = document.querySelector('#musicControl');
     const replayStory = document.querySelector('#replayStory');
     const backgroundMusic = document.querySelector('#backgroundMusic');
     let current = 0, touchStart = null, gateOpen = false, letterOpened = false, wishTaps = 0;
@@ -454,22 +449,22 @@ e0YxZWs+SU17ZIsI98L3kxV+i0uyeJ5zo3msi6KLqsadi6iLlYOPi4+LkqOXoIu5i7Rci0yLb35UfGqF
     const letterPaper = document.querySelector('#letterPaper');
     function updateStoryArrow() { storyNext.hidden = !gateOpen || current === scenes.length - 1 || (current === 1 && !letterOpened); }
     async function playBackgroundMusic() {
-      try { await backgroundMusic.play(); cassetteToggle.setAttribute('aria-pressed','true'); cassetteToggle.setAttribute('aria-label','Pause background music'); }
-      catch (_) { /* Playback remains available through the cassette button. */ }
+      if (!backgroundMusic.paused) return;
+      try {
+        await backgroundMusic.play();
+        document.removeEventListener('pointerdown', retryMusicOnInteraction);
+        document.removeEventListener('keydown', retryMusicOnInteraction);
+        document.removeEventListener('touchstart', retryMusicOnInteraction);
+      } catch (_) {
+        // Mobile browsers may require a real visitor gesture before audible playback.
+      }
     }
-    function syncMusicControls() {
-      const playing = !backgroundMusic.paused;
-      cassetteToggle.setAttribute('aria-pressed',String(playing));
-      cassetteToggle.setAttribute('aria-label',playing?'Pause background music':'Play background music');
-      musicControl.setAttribute('aria-pressed',String(playing));
-      musicControl.setAttribute('aria-label',playing?'Pause music':'Play music');
-      musicControl.querySelector('.music-control-icon').textContent = playing ? 'Ⅱ' : '▶';
-      musicControl.querySelector('.music-control-text').textContent = playing ? 'Pause' : 'Play';
-    }
-    backgroundMusic.addEventListener('play',syncMusicControls);
-    backgroundMusic.addEventListener('pause',syncMusicControls);
-    musicControl.addEventListener('click',()=>{ if(backgroundMusic.paused) playBackgroundMusic(); else backgroundMusic.pause(); });
+    function retryMusicOnInteraction() { playBackgroundMusic(); }
+    // Attempt immediately on entry; if blocked, start on the visitor's first interaction anywhere.
     playBackgroundMusic();
+    document.addEventListener('pointerdown', retryMusicOnInteraction, { once:true, passive:true });
+    document.addEventListener('touchstart', retryMusicOnInteraction, { once:true, passive:true });
+    document.addEventListener('keydown', retryMusicOnInteraction, { once:true });
     function showScene(index) {
       const target = Math.max(0, Math.min(index, scenes.length - 1));
       if (!gateOpen && current === 0 && target > 0) return;
@@ -524,10 +519,6 @@ e0YxZWs+SU17ZIsI98L3kxV+i0uyeJ5zo3msi6KLqsadi6iLlYOPi4+LkqOXoIu5i7Rci0yLb35UfGqF
       letterPaper.hidden = true;
       letterReveal.classList.remove('opening','open');
       updateStoryArrow();
-    });
-    cassetteToggle.addEventListener('click',()=>{
-      if (backgroundMusic.paused) playBackgroundMusic();
-      else backgroundMusic.pause();
     });
     document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>showScene(current+1)));
     document.addEventListener('keydown',e=>{ if (document.querySelector('dialog[open]')) return; if(current===0 && !gateOpen && (e.key==='Enter'||e.key===' ')){e.preventDefault();blowCandle();return;} if(e.key==='ArrowRight') showScene(current+1); if(e.key==='ArrowLeft') showScene(current-1); });
